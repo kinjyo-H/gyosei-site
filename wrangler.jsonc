@@ -1,0 +1,11 @@
+{
+  // Sanri行政書士事務所 ホームページ（sanri-gyousei.com）
+  // public/ フォルダの中身をそのまま公開する静的サイト
+  "name": "gyosei-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
