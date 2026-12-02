@@ -199,6 +199,32 @@ th{width:6.5em}
 .faq details p{margin:10px 0 0;color:var(--mute)}
 .src{display:block;font-size:13px;color:var(--mute);margin-top:6px}
 .vidband{padding-bottom:0}.vid{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#0a3a43}
+
+/* 全体見直し・カウントダウン */
+.minaoshi{background:var(--sand)}
+.kicker2{color:var(--tile);font-weight:700;margin:0 0 6px}
+.cd{background:var(--sea);color:#fff;border-radius:14px;padding:26px 28px;margin:28px 0}
+.cd-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cd-city{font-family:"Shippori Mincho B1",serif;font-size:28px;font-weight:800}
+.cd-st{background:var(--tile);border-radius:999px;padding:2px 14px;font-size:14px;font-weight:700}
+.cd-st.done{background:#6b7f82}
+.cd-what{margin:6px 0 2px;font-weight:700}
+.cd-date{margin:0;color:#d3e3e4;font-size:15px}
+.cd-num{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.cd-lbl{font-size:15px;color:#f2c7b9}
+.cd-d{font-family:"Shippori Mincho B1",serif;font-size:64px;line-height:1;font-weight:800;color:#fff}
+.cd-num small{font-size:20px;margin-right:12px}
+.cd-hm{font-variant-numeric:tabular-nums;font-size:22px;color:#d3e3e4}
+.meter{height:16px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter .bar{display:block;height:100%;width:0;background:linear-gradient(90deg,#f2a48f,#c9452a);border-radius:999px;transition:width .6s}
+.meter-l{display:flex;justify-content:space-between;font-size:13px;color:#b9d0d1;margin-top:6px}
+.cd-note{font-size:14px;color:#d3e3e4;margin:14px 0 0}.cd-note a{color:#fff}
+.mtab{width:100%;border-collapse:collapse;background:var(--bg);border-radius:10px;overflow:hidden;font-size:15px}
+.mtab th,.mtab td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mtab thead th{background:var(--sea2);color:#fff;font-weight:700;white-space:nowrap;width:auto}
+.mtab tbody th{white-space:nowrap;color:var(--ink);font-weight:700;width:6.5em}
+.mtab td:last-child{white-space:nowrap}
+@media(max-width:640px){.mtab,.mtab tbody,.mtab tr,.mtab td,.mtab tbody th{display:block;width:100%}.mtab thead{display:none}.mtab tr{border-bottom:2px solid var(--line);padding:8px 0}.mtab td,.mtab tbody th{border:0;padding:4px 12px}.mtab td:last-child{white-space:normal}.cd-d{font-size:52px}}
 .cta2{background:var(--sea2);color:#fff}.cta2 p{color:#c6d9da}
 @media(max-width:640px){.sup{grid-template-columns:1fr}.reqs li{padding-left:64px}.reqs li::before{left:14px}}
 
@@ -236,7 +262,7 @@ body{padding-bottom:56px}
     <p class="kicker">土地開発・農地法務</p>
     <h1><span class="nb">農振除外</span><span class="nb sm">（農用地区域からの除外）</span></h1>
     <p class="sub">「青地」と呼ばれる農用地区域の土地は、原則としてそのままでは農地転用も開発もできません。資材置場・倉庫・工場・住宅などに使うには、まず市町村の計画を変えてもらう「農振除外」が必要です。要件の見極めから申出書の作成、窓口協議、その後の農地転用許可まで一貫してお手伝いします。</p>
-    <div class="btns"><a class="btn p" href="/#contact">この土地について相談する</a><a class="btn g" href="#flow">手続きの流れを見る</a></div>
+    <div class="btns"><a class="btn p" href="/#contact">この土地について相談する</a><a class="btn g" href="#minaoshi">今年度の見直し・受付期限を見る</a></div>
   </div>
 </section>
 
@@ -247,6 +273,36 @@ body{padding-bottom:56px}
       <source src="/noushin-jogai/noushin-jogai.mp4" type="video/mp4">
     </video>
     <p class="note">音声なしの動画です。</p>
+  </div>
+</section>
+
+<section class="band minaoshi" id="minaoshi">
+  <div class="wrap narrow">
+    <p class="kicker2">令和8年度　沖縄県内の動き</p>
+    <h2>農振計画の「全体見直し」をしている市町村</h2>
+    <p class="lead">市町村はおおむね5年ごとに農振計画全体を見直します。見直しの年は、地権者からの除外・編入の申出がまとめて受け付けられる一方で、通常の個別の除外申出が<strong>一時停止</strong>されることが多く、タイミングを逃すと次の受付まで長く待つことになります。</p>
+
+    <article class="cd" data-start="2026-12-07T09:00:00+09:00" data-end="2027-02-05T16:00:00+09:00">
+      <div class="cd-h"><span class="cd-city">南城市</span><span class="cd-st"></span></div>
+      <p class="cd-what">全体見直しに伴う 農振除外・編入の申出受付</p>
+      <p class="cd-date">受付期間：令和8年12月7日（月）〜 <b>令和9年2月5日（金）16:00</b>　（土日祝を除く 9:00〜16:00／市役所2階 産業振興課）</p>
+      <div class="cd-num" aria-live="polite"><span class="cd-lbl">締切まで</span><span class="cd-d">--</span><small>日</small><span class="cd-hm">--:--:--</span></div>
+      <div class="meter" role="meter" aria-label="受付期間の経過" aria-valuemin="0" aria-valuemax="100"><span class="bar"></span></div>
+      <div class="meter-l"><span>12/7 受付開始</span><span>2/5 締切</span></div>
+      <p class="cd-note">令和9年度からは、個別の除外・編入申出と用途変更の受付が一時停止されます（再開時期は未定）。<a href="https://www.city.nanjo.okinawa.jp/topics/1786320840/" target="_blank" rel="noopener">南城市のお知らせ</a></p>
+    </article>
+
+    <table class="mtab">
+      <thead><tr><th>市町村</th><th>今年度の状況</th><th>申出の期限</th></tr></thead>
+      <tbody>
+        <tr><th>南城市</th><td>全体見直し中。地権者説明会（11月）を経て、除外・編入の申出を受付。令和9年度から個別の申出は一時停止。</td><td><b>令和9年2月5日（金）</b><br><a href="https://www.city.nanjo.okinawa.jp/topics/1786320840/" target="_blank" rel="noopener">市のお知らせ</a></td></tr>
+        <tr><th>糸満市</th><td>第8回の農振計画見直しの業務を発注（令和8年7月契約予定）。</td><td>未公表<br><a href="https://www.city.itoman.lg.jp/soshiki/18/36549.html" target="_blank" rel="noopener">市の公表ページ</a></td></tr>
+        <tr><th>うるま市</th><td>全体見直しに向けた基礎調査を実施（令和8年8月〜令和9年3月）。地域別の地権者説明会と、変更申出地の現地調査が予定されています。</td><td>未公表<br><a href="https://www.city.uruma.lg.jp/documents/10344/02siyousho.pdf" target="_blank" rel="noopener">市の業務仕様書</a></td></tr>
+        <tr><th>八重瀬町</th><td>総合的な見直し作業中のため、令和8年度は農振一部除外の申出受付を停止（相談は随時）。</td><td>今年度は受付停止<br><a href="https://www.town.yaese.lg.jp/docs/2026040700036/" target="_blank" rel="noopener">町のお知らせ</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note">令和8年12月2日時点で、各市町村が公表している情報をもとにまとめています。日程は変わることがありますので、必ず各市町村の最新のお知らせをご確認ください。ほかの市町村の状況も、お問い合わせいただければお調べします。</p>
+    <div class="btns" style="margin-top:20px"><a class="btn p" href="/#contact">期限に間に合うか相談する</a></div>
   </div>
 </section>
 
@@ -346,5 +402,17 @@ body{padding-bottom:56px}
   </div>
 </footer>
 <nav class="mbar" aria-label="お問い合わせ"><a class="tel" href="tel:09018732786">📞 電話する</a><a class="mail" href="/#contact">✉ 相談フォーム</a></nav>
+<script>
+(()=>{const box=document.querySelectorAll('.cd');const p=n=>String(n).padStart(2,'0');
+function tick(){const now=Date.now();box.forEach(b=>{const s=Date.parse(b.dataset.start),e=Date.parse(b.dataset.end);
+const st=b.querySelector('.cd-st'),lbl=b.querySelector('.cd-lbl'),d=b.querySelector('.cd-d'),hm=b.querySelector('.cd-hm'),bar=b.querySelector('.bar'),m=b.querySelector('.meter');
+let target,label,state;
+if(now<s){target=s;label='受付開始まで';state='受付前'}else if(now<e){target=e;label='締切まで';state='受付中'}else{target=null;state='受付終了'}
+st.textContent=state;st.classList.toggle('done',!target);
+if(target){const r=target-now;d.textContent=Math.floor(r/864e5);hm.textContent=p(Math.floor(r/36e5)%24)+':'+p(Math.floor(r/6e4)%60)+':'+p(Math.floor(r/1e3)%60);lbl.textContent=label}
+else{d.textContent='0';hm.textContent='';lbl.textContent='受付は終了しました'}
+const pct=Math.max(0,Math.min(100,(now-s)/(e-s)*100));bar.style.width=pct+'%';m.setAttribute('aria-valuenow',Math.round(pct));});}
+tick();setInterval(tick,1000);})();
+</script>
 </body>
 </html>
