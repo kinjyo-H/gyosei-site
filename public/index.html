@@ -232,19 +232,19 @@ body{padding-bottom:56px}
 @media(max-width:640px){.card .ill,.card.wide .ill,.card.survey .ill{width:80px;top:14px;right:12px}.card>.no,.card>h3,.card.wide>.no,.card.wide>h3,.card.survey>.no,.card.survey>h3{padding-right:86px}}
 @media(prefers-reduced-motion:reduce){.js-ill .card .ill *{stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:1!important;animation:none!important}.js-ill .card .ill .d{stroke-dasharray:4 5!important}}
 /* 今日のことば */
-.kotoba{background:var(--sea2);color:#fff;padding:clamp(40px,6vw,72px) max(5vw,16px);position:relative;overflow:hidden}
-.kotoba::before{content:"“";position:absolute;left:max(3vw,8px);top:-30px;font-family:"Shippori Mincho B1",serif;font-size:clamp(160px,22vw,260px);line-height:1;color:rgba(242,164,143,.18);pointer-events:none}
-.kotoba .wrap{max-width:900px;position:relative}
-.kh{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:14px;letter-spacing:.12em;color:#f2a48f;font-weight:700}
-.kh span{border:1px solid rgba(242,164,143,.6);border-radius:999px;padding:2px 14px}
-.kh time{color:#b9d0d1;font-weight:500;letter-spacing:.04em}
-.kotoba figure{margin:0}
-.kotoba blockquote{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,3.2vw,34px);line-height:1.6;text-wrap:balance;word-break:auto-phrase}
-.kotoba figcaption{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:15px}
+.kotoba{background:var(--sea2);color:#fff;padding:14px max(5vw,16px)}
+.kotoba .wrap{max-width:1180px}
+.kh{display:inline-flex;align-items:center;gap:8px;margin:0 14px 0 0;font-size:12px;letter-spacing:.08em;color:#f2a48f;font-weight:700;vertical-align:middle}
+.kh span{border:1px solid rgba(242,164,143,.6);border-radius:999px;padding:0 10px}
+.kh time{color:#b9d0d1;font-weight:500;letter-spacing:.02em}
+.kotoba figure{margin:0;display:inline}
+.kotoba blockquote{display:inline;margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:16px;line-height:1.7}
+.kotoba figcaption{display:inline;margin-left:10px;font-size:12px}
 .kotoba figcaption #k-who{font-weight:700}
 .kotoba figcaption #k-who::before{content:"— ";color:#f2a48f}
-.kotoba figcaption #k-src{color:#b9d0d1;font-size:14px}
-.km{margin:16px 0 0;color:#d3e3e4;font-size:15px;max-width:44em;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+.kotoba figcaption #k-src{color:#b9d0d1;margin-left:6px}
+.km{margin:4px 0 0;color:#b9d0d1;font-size:12px}
+@media(max-width:640px){.kh{display:flex;margin:0 0 4px}.kotoba blockquote{font-size:15px}.kotoba figcaption{display:block;margin:2px 0 0}}
 /* トピックス */
 .topics{background:var(--bg);border-bottom:1px solid var(--line)}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
