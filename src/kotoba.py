@@ -107,7 +107,9 @@ $('k-date').textContent=(now.getUTCMonth()+1)+'月'+now.getUTCDate()+'日';}})()
 
 
 CSS = '''/* 今日のことば */
-.kotoba{background:var(--sea2);color:#fff;padding:14px max(5vw,16px)}
+.kotoba{background:var(--sea2);color:#fff;padding:14px max(5vw,16px);position:relative;overflow:visible}
+.kotoba::before{content:"\\201C";position:absolute;left:max(5vw,16px);top:-20px;font-family:"Shippori Mincho B1",serif;font-size:72px;line-height:1;color:var(--tile);pointer-events:none}
+.kotoba .wrap{position:relative;padding-left:44px}
 .kotoba .wrap{max-width:1180px}
 .kh{display:inline-flex;align-items:center;gap:8px;margin:0 14px 0 0;font-size:12px;letter-spacing:.08em;color:#f2a48f;font-weight:700;vertical-align:middle}
 .kh span{border:1px solid rgba(242,164,143,.6);border-radius:999px;padding:0 10px}
@@ -119,7 +121,7 @@ CSS = '''/* 今日のことば */
 .kotoba figcaption #k-who::before{content:"— ";color:#f2a48f}
 .kotoba figcaption #k-src{color:#b9d0d1;margin-left:6px}
 .km{margin:4px 0 0;color:#b9d0d1;font-size:12px}
-@media(max-width:640px){.kh{display:flex;margin:0 0 4px}.kotoba blockquote{font-size:15px}.kotoba figcaption{display:block;margin:2px 0 0}}
+@media(max-width:640px){.kotoba::before{font-size:56px;top:-18px}.kotoba .wrap{padding-left:0}.kotoba{padding-top:22px}.kh{display:flex;margin:0 0 4px}.kotoba blockquote{font-size:15px}.kotoba figcaption{display:block;margin:2px 0 0}}
 '''
 
 
