@@ -231,6 +231,20 @@ body{padding-bottom:56px}
 @keyframes illfade{to{opacity:1}}
 @media(max-width:640px){.card .ill,.card.wide .ill,.card.survey .ill{width:80px;top:14px;right:12px}.card>.no,.card>h3,.card.wide>.no,.card.wide>h3,.card.survey>.no,.card.survey>h3{padding-right:86px}}
 @media(prefers-reduced-motion:reduce){.js-ill .card .ill *{stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:1!important;animation:none!important}.js-ill .card .ill .d{stroke-dasharray:4 5!important}}
+/* 今日のことば */
+.kotoba{background:var(--sea2);color:#fff;padding:clamp(40px,6vw,72px) max(5vw,16px);position:relative;overflow:hidden}
+.kotoba::before{content:"“";position:absolute;left:max(3vw,8px);top:-30px;font-family:"Shippori Mincho B1",serif;font-size:clamp(160px,22vw,260px);line-height:1;color:rgba(242,164,143,.18);pointer-events:none}
+.kotoba .wrap{max-width:900px;position:relative}
+.kh{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:14px;letter-spacing:.12em;color:#f2a48f;font-weight:700}
+.kh span{border:1px solid rgba(242,164,143,.6);border-radius:999px;padding:2px 14px}
+.kh time{color:#b9d0d1;font-weight:500;letter-spacing:.04em}
+.kotoba figure{margin:0}
+.kotoba blockquote{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,3.2vw,34px);line-height:1.6;text-wrap:balance;word-break:auto-phrase}
+.kotoba figcaption{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:15px}
+.kotoba figcaption #k-who{font-weight:700}
+.kotoba figcaption #k-who::before{content:"— ";color:#f2a48f}
+.kotoba figcaption #k-src{color:#b9d0d1;font-size:14px}
+.km{margin:16px 0 0;color:#d3e3e4;font-size:15px;max-width:44em;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
 /* トピックス */
 .topics{background:var(--bg);border-bottom:1px solid var(--line)}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
@@ -389,6 +403,24 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
   </div>
 </section>
 <!--/TOPICS-->
+<!--KOTOBA-->
+<section class="kotoba" aria-labelledby="h-kotoba">
+  <div class="wrap">
+    <p class="kh" id="h-kotoba"><span>今日のことば</span><time id="k-date"></time></p>
+    <figure>
+      <blockquote id="k-q">大事をなさんと欲せば、小さなる事を怠らず勤むべし。小積もりて大となればなり。</blockquote>
+      <figcaption><span id="k-who">二宮尊徳</span><span id="k-src">『二宮翁夜話』</span></figcaption>
+      <p class="km" id="k-m">大きなことを成しとげたいなら、目の前の小さなことを怠らずに続ける。小さな積み重ねが、やがて大きな成果になります。</p>
+    </figure>
+  </div>
+</section>
+<script>
+(()=>{const K=[["大事をなさんと欲せば、小さなる事を怠らず勤むべし。小積もりて大となればなり。", "二宮尊徳", "『二宮翁夜話』", "大きなことを成しとげたいなら、目の前の小さなことを怠らずに続ける。小さな積み重ねが、やがて大きな成果になります。"], ["為せば成る　為さねば成らぬ　何事も　成らぬは人の　為さぬなりけり", "上杉鷹山", "（伝）", "やろうとすれば道は開け、やらなければ何も始まらない。できないのは、やらないからだ、という教えです。"], ["天の時は地の利に如かず。地の利は人の和に如かず。", "孟子", "『孟子』公孫丑下", "よい時機も、よい土地の条件にはかなわない。よい土地の条件も、人と人との和にはかなわない。"], ["備え有れば患い無し。", "『書経』", "説命中", "前もって備えておけば、いざというときに心配がいらない。手続きも、早めの確認がいちばんの備えです。"], ["あやまちは、やすき所になりて、必ず仕る事に候ふ。", "吉田兼好", "『徒然草』第109段", "木登りの名人の言葉。失敗は難しい所ではなく、もう大丈夫と気がゆるんだ所で起こる、という戒めです。"], ["道は邇しと雖も行かざれば至らず。事は小なりと雖も為さざれば成らず。", "荀子", "『荀子』修身", "道が近くても、歩き出さなければ着かない。小さなことでも、手をつけなければ終わらない。"], ["まくとぅそーけー　なんくるないさ", "沖縄のことわざ", "", "誠を尽くしていれば、なんとかなる。「なんくるないさ」の前には、まず誠実に取り組むことがあります。"], ["過ちて改めざる、是を過ちと謂う。", "孔子", "『論語』衛霊公", "過ちをしても改めないこと、それこそが本当の過ちである。"], ["千日の稽古を鍛とし、万日の稽古を錬とす。", "宮本武蔵", "『五輪書』水の巻", "千日の稽古で鍛え、万日の稽古で練り上げる。技は長い積み重ねで磨かれます。"], ["至誠にして動かざる者は、未だ之れ有らざるなり。", "孟子", "『孟子』離婁上", "まごころを尽くして、心を動かされない人はいない。"], ["千里の行も足下に始まる。", "老子", "『老子』第64章", "千里の旅も、足もとの一歩から始まる。"], ["いちゃりばちょーでー", "沖縄のことわざ", "", "一度出会えば、みな兄弟。人とのご縁を大切にする沖縄の心です。"], ["之を知る者は之を好む者に如かず。之を好む者は之を楽しむ者に如かず。", "孔子", "『論語』雍也", "知っている人は好きな人にかなわない。好きな人は楽しんでいる人にかなわない。"], ["初心の人、二つの矢を持つことなかれ。", "吉田兼好", "『徒然草』第92段", "二本目の矢があると思うと、一本目に気がゆるむ。一回一回を、これきりと思って取り組む心がけです。"], ["1オンスの予防は、1ポンドの治療に値する。", "ベンジャミン・フランクリン", "1735年（火災への備えについて）", "わずかな予防は、たくさんの手当てに勝る。後から直すより、先に防ぐほうがずっと安く済みます。"], ["速やかならんと欲すれば則ち達せず。小利を見れば則ち大事成らず。", "孔子", "『論語』子路", "急ぎすぎると、かえって目的にたどり着けない。目先の小さな得にとらわれると、大きなことは成しとげられない。"], ["天下の難事は必ず易きより作り、天下の大事は必ず細より作る。", "老子", "『老子』第63章", "難しいことも、やさしいところから始まる。大きなことも、細かいところから始まる。"], ["義を見て為さざるは、勇無きなり。", "孔子", "『論語』為政", "なすべきことと分かっていながら行わないのは、勇気がないからである。"], ["信の世界に偽詐多く、疑の世界に真理多し。", "福沢諭吉", "『学問のすゝめ』十五編", "何でも信じこむところには偽りが多く、疑って確かめるところに真実が多い。確かめることの大切さを説いた言葉です。"], ["其の身正しければ、令せずして行わる。", "孔子", "『論語』子路", "自分の行いが正しければ、命令しなくても人は動く。"], ["故きを温ねて新しきを知る。", "孔子", "『論語』為政", "昔のことをよく学び、そこから新しい知恵を得る。"], ["徳は孤ならず、必ず隣有り。", "孔子", "『論語』里仁", "誠実に生きる人は孤立しない。必ず理解し、支えてくれる人が現れる。"], ["過てば則ち改むるに憚ること勿れ。", "孔子", "『論語』学而", "間違えたと気づいたら、ためらわずに改める。"]];
+const now=new Date(Date.now()+9*3600e3);const day=Math.floor(now.getTime()/864e5);const k=K[((day%K.length)+K.length)%K.length];
+const $=id=>document.getElementById(id);$('k-q').textContent=k[0];$('k-who').textContent=k[1];$('k-src').textContent=k[2];$('k-m').textContent=k[3];
+$('k-date').textContent=(now.getUTCMonth()+1)+'月'+now.getUTCDate()+'日';})();
+</script>
+<!--/KOTOBA-->
 
 <section class="band strong" aria-labelledby="h-strong">
   <div class="wrap">
