@@ -1,0 +1,246 @@
+# トピックスのデータと生成スクリプト
+# 使い方: python3 src/topics.py
+#   - public/index.html の「トピックス」欄（<!--TOPICS-->〜<!--/TOPICS-->）を更新
+#   - public/topics/index.html（一覧ページ）の本文を更新
+# 新しいトピックは TOPICS の先頭に足してください（新しい順）。
+import html, pathlib, re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# cat: seido=制度改正 / kigen=期限・受付 / kaisetsu=解説 / oshirase=お知らせ
+CATS = {"seido": "制度改正", "kigen": "期限・受付", "kaisetsu": "解説", "oshirase": "お知らせ"}
+
+TOPICS = [
+    dict(id="saiene-guide", date="2026-12-03", cat="kaisetsu",
+         title="太陽光の事前周知措置　配付資料に書くことと周知文の例を掲載しました",
+         lead="FIT・FIPの認定申請や発電所の名義変更の前に必要な「事前周知措置」。説明会とのちがい、100mの範囲の測り方、配付資料の項目、周知文の書き出し例、売買のときの注意点までまとめました。",
+         body=["事前周知は、あいさつのチラシではなく、説明会で話す内容をすべて書面で伝える手続きです。名義変更の場合は、契約後から変更認定申請の3か月前までに、売主と買主の連名で行います。"],
+         href="/saiene-shuchi/", more="太陽光の事前周知措置のページへ"),
+    dict(id="nouchi-fee", date="2026-12-03", cat="oshirase",
+         title="農地転用（農地法4条・5条許可）の報酬の目安を掲載しました",
+         lead="農地法4条・5条の許可は200,000円からお引き受けしています。許可後の利用状況報告・完了報告・現況証明願まで含めた金額です。",
+         body=[], href="/nouchi-tenyou/", more="農地転用のページへ"),
+    dict(id="nanjo-noushin", date="2026-12-02", cat="kigen",
+         title="南城市　農振除外・編入の申出の受付（令和8年12月7日〜令和9年2月5日）",
+         lead="南城市で、農業振興地域整備計画の見直しにともなう農振除外・編入の申出の受付が予定されています。受付期間を過ぎると、次の機会まで待つことになります。",
+         body=["除外には6つの要件をすべて満たす必要があり、図面や理由書の準備に時間がかかります。対象の土地がある方は、早めに要件の確認を始めることをおすすめします。"],
+         href="/noushin-jogai/#minaoshi", more="農振除外のページ（締切までの日数）へ",
+         end="2027-02-05T16:00:00+09:00"),
+    dict(id="morido-okinawa", date="2026-10-01", cat="seido",
+         title="沖縄県で盛土規制法の運用が始まりました（令和8年10月1日）",
+         lead="令和8年10月1日から、沖縄県内のほぼ全域が「宅地造成等工事規制区域」または「特定盛土等規制区域」に指定されました。那覇市の区域は那覇市が指定しています。",
+         body=["規制区域の中では、一定規模以上の盛土・切土・土石の堆積に、許可または届出が必要です。農地や山林でも、土地の用途にかかわらず対象になります。",
+               "都市計画法の開発許可を受けた工事は、盛土規制法の許可を受けたものとみなされます。一方、指定日より前に開発許可を受けていても、指定日の時点で工事に着手していなければ、改めて盛土規制法の許可が必要です。指定日より前に着手済みで未完了の工事は、指定日から21日以内（令和8年10月22日まで）の届出が必要でした。",
+               "農地転用や資材置場の造成、太陽光発電所の設置など、土を動かす計画では、まず規制区域と規模の確認から始めます。"],
+         src=("沖縄県「宅地造成及び特定盛土等規制法（通称「盛土規制法」）」", "https://www.pref.okinawa.jp/machizukuri/kenchiku/1013447/1031028.html"),
+         src2=("沖縄県「盛土規制法の運用開始に伴う開発許可の取扱い」", "https://www.pref.okinawa.jp/machizukuri/kenchiku/1013447/1040615.html")),
+    dict(id="saiene-gl-2026", date="2026-04-01", cat="seido",
+         title="説明会及び事前周知措置実施ガイドラインが改訂されました（2026年4月）",
+         lead="再エネ特措法にもとづく説明会・事前周知措置のガイドラインが、2025年4月に続いて2026年4月にも改訂されました。",
+         body=["林地開発許可や盛土規制法の許可などが必要な事業では、許可の申請前と、許可を受けたあと認定申請の3か月前までの、複数の時期に説明会等を行う必要があります。沖縄県で盛土規制法の運用が始まったことで、造成をともなう太陽光の計画は、この点の確認がより重要になっています。"],
+         href="/saiene-shuchi/", more="太陽光の事前周知措置のページへ",
+         src=("資源エネルギー庁「説明会及び事前周知措置」", "https://www.enecho.meti.go.jp/category/saving_and_new/saiene/kaitori/setsumeikai.html")),
+    dict(id="gyoseishoshi-hou", date="2026-01-01", cat="seido",
+         title="改正行政書士法が施行されました（令和8年1月1日）",
+         lead="行政書士の使命・職責が法律に明記され、特定行政書士が代理できる不服申立ての範囲が広がりました。",
+         body=["これまで特定行政書士が代理できる審査請求などは、行政書士が作成した書類による申請に限られていました。改正後は、行政書士が作成できる書類に関する許認可であれば、ご本人が自分で申請して不許可になった案件でも、審査請求などの代理ができます。",
+               "また、行政書士でない者が、会費・手数料など名目を問わず報酬を受けて官公署に出す書類を作ることは禁止されていると明確にされ、法人にも罰則が及ぶ両罰規定が整いました。許認可の書類作成を外部に任せるときは、行政書士または弁護士に依頼してください。"],
+         href="/#services", more="行政不服申立て代理（取扱業務）へ",
+         src=("衆議院「行政書士法の一部を改正する法律案」要綱", "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/honbun/youkou/g21705036.htm")),
+]
+
+e = html.escape
+
+
+def jdate(d):
+    y, m, dd = d.split("-")
+    return f"{y}.{m}.{dd}"
+
+
+def chip(cat):
+    return f'<span class="tchip c-{cat}">{CATS[cat]}</span>'
+
+
+def endattr(t):
+    return ' data-end="%s"' % t["end"] if t.get("end") else ""
+
+
+def href_of(t):
+    return t.get("href") if t["cat"] in ("kaisetsu", "oshirase") and t.get("href") else f"/topics/#{t['id']}"
+
+
+def top_section():
+    f, rest = TOPICS[0], TOPICS[1:6]
+    rows = "\n".join(
+        f'      <li><a href="{href_of(t)}" data-date="{t["date"]}"{endattr(t)}>'
+        f'<span class="tmeta"><time datetime="{t["date"]}">{jdate(t["date"])}</time>{chip(t["cat"])}</span><span class="tt">{e(t["title"])}</span></a></li>'
+        for t in rest)
+    return f'''<!--TOPICS-->
+<section class="band topics" id="topics" aria-labelledby="h-topics">
+  <div class="wrap">
+    <div class="thead"><div><p class="tvk">TOPICS</p><h2 id="h-topics">トピックス</h2></div><a class="tall" href="/topics/">すべて見る →</a></div>
+    <p class="lead">法改正や受付期限、手続きの解説など、土地と事業の手続きに関わる新しい情報をお知らせします。</p>
+    <div class="tgrid">
+      <a class="tfeat" href="{href_of(f)}" data-date="{f["date"]}">
+        <span class="tmeta"><time datetime="{f["date"]}">{jdate(f["date"])}</time>{chip(f["cat"])}</span>
+        <span class="tft">{e(f["title"])}</span>
+        <span class="tfl">{e(f["lead"])}</span>
+        <span class="tgo">読む →</span>
+      </a>
+      <ul class="tlist">
+{rows}
+      </ul>
+    </div>
+  </div>
+</section>
+<!--/TOPICS-->'''
+
+
+def topics_body():
+    filt = "".join(f'<button type="button" data-f="{k}">{v}</button>' for k, v in CATS.items())
+    arts = []
+    for t in TOPICS:
+        body = "".join(f"<p>{e(p)}</p>" for p in t["body"])
+        links = []
+        if t.get("href"):
+            links.append(f'<a class="btn p sm" href="{t["href"]}">{e(t["more"])} →</a>')
+        srcs = "".join(f'<span class="src">出典：<a href="{s[1]}" target="_blank" rel="noopener">{e(s[0])}</a></span>'
+                       for s in (t.get("src"), t.get("src2")) if s)
+        arts.append(f'''    <article class="tart" id="{t["id"]}" data-cat="{t["cat"]}" data-date="{t["date"]}">
+      <p class="tmeta"><time datetime="{t["date"]}">{jdate(t["date"])}</time>{chip(t["cat"])}</p>
+      <h2>{e(t["title"])}</h2>
+      <p class="tl">{e(t["lead"])}</p>
+      {body}
+      {"".join(links)}{srcs}
+    </article>''')
+    return f'''<main id="top">
+<section class="phero">
+  <div class="wrap">
+    <p class="crumb"><a href="/">トップ</a> ／ トピックス</p>
+    <p class="kicker">TOPICS</p>
+    <h1>トピックス</h1>
+    <p class="sub">法改正、受付期限、手続きの解説など、沖縄の土地と事業の手続きに関わる情報をまとめています。個別の案件にどう影響するかは、所在地と計画の内容をうかがってお答えします。</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap narrow">
+    <div class="tfilter" role="group" aria-label="種類でしぼりこむ"><button type="button" data-f="" aria-pressed="true">すべて</button>{filt}</div>
+{chr(10).join(arts)}
+    <p class="note">掲載日時点の情報です。制度や運用は変わることがあるため、手続きの前に最新の情報を確認します。</p>
+  </div>
+</section>
+<section class="band cta2">
+  <div class="wrap narrow">
+    <h2>ご相談・お見積りのご依頼</h2>
+    <p>トピックスの内容がご自身の土地や事業に関係するかどうか、所在地と計画をお知らせいただければ確認します。報酬額と実費は、事前にお見積りします。</p>
+    <div class="btns"><a class="btn p" href="/#contact">お問い合わせフォームへ</a><a class="btn g" href="tel:09018732786">090-1873-2786</a></div>
+  </div>
+</section>
+</main>'''
+
+
+TOPICS_CSS = '''
+/* トピックス */
+.topics{background:var(--bg);border-bottom:1px solid var(--line)}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.tvk{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.2em;color:var(--tile);margin:0 0 4px;font-size:15px}
+.tall{font-weight:700;text-decoration:none;color:var(--tile);white-space:nowrap}.tall:hover{text-decoration:underline}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:stretch}
+.tfeat{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(24px,3vw,36px);border-radius:14px;text-decoration:none;color:#fff;overflow:hidden;
+background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shadow:0 10px 30px rgba(10,58,67,.25);transition:transform .2s,box-shadow .2s}
+.tfeat::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(201,69,42,.35)}
+.tfeat::before{content:"";position:absolute;right:30px;top:-40px;width:120px;height:120px;border-radius:50%;border:2px dashed rgba(255,255,255,.18)}
+.tfeat:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,58,67,.32)}
+.tfeat time{color:#b9d0d1}
+.tft{position:relative;z-index:1;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.4}
+.tfl{position:relative;z-index:1;color:#d3e3e4;font-size:15px}
+.tgo{position:relative;z-index:1;margin-top:auto;font-weight:700;color:#f6b6a3}
+.tmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;position:relative;z-index:1}
+.tmeta time,.tlist time{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.04em}
+.tchip{display:inline-block;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;line-height:1.8;white-space:nowrap}
+.c-seido{background:var(--tile);color:#fff}.c-kigen{background:#e0b32e;color:#1d1a0c}.c-kaisetsu{background:#2f8a7a;color:#fff}.c-oshirase{background:#6b7f82;color:#fff}
+.tnew{display:inline-block;background:#f5e400;color:#1d1a0c;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-left:2px}
+.tlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tlist a{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:baseline;gap:6px 14px;padding:16px 28px 16px 4px;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:background .15s}
+.tlist a::after{content:"→";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--tile);font-weight:700;transition:right .15s}
+.tlist a:hover{background:var(--sand)}.tlist a:hover::after{right:2px}
+.tlist time{color:var(--mute)}.tlist .tmeta{gap:8px;flex-wrap:nowrap}.tlist .tnew{margin-left:0}
+.tt{font-weight:500}
+.tleft{display:inline-block;color:var(--tile);font-weight:700;font-size:13px;margin-left:6px;white-space:nowrap}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.tlist a{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tfeat,.tlist a,.tlist a::after{transition:none}.tfeat:hover{transform:none}}
+/* 一覧ページ */
+.tfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tfilter button{min-height:40px;font-size:14px;padding:0 16px;border-radius:999px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tfilter button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tart{border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:0 12px 12px 0;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
+.tart[data-cat=seido]{border-left-color:var(--tile)}.tart[data-cat=kigen]{border-left-color:#e0b32e}.tart[data-cat=kaisetsu]{border-left-color:#2f8a7a}.tart[data-cat=oshirase]{border-left-color:#6b7f82}
+.tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}
+.tart p{margin:0 0 10px}.tart .tl{font-weight:500}
+.tart:target{box-shadow:0 0 0 3px rgba(201,69,42,.35)}
+.btn.sm{min-height:42px;font-size:15px;padding:0 18px;margin-top:6px}
+'''
+
+NEW_JS = '''<script>
+(()=>{const now=Date.now();document.querySelectorAll('[data-date]').forEach(a=>{
+const d=Date.parse(a.dataset.date+'T00:00:00+09:00');
+const m=a.querySelector('.tmeta')||a;const t=m.querySelector('time');
+if(now-d<14*864e5&&now>=d&&t){const s=document.createElement('span');s.className='tnew';s.textContent='NEW';t.after(s)}
+if(a.dataset.end){const e=Date.parse(a.dataset.end);const tt=a.querySelector('.tt');
+if(now>e){a.closest('li')&&a.closest('li').remove()}else if(tt){const l=document.createElement('span');l.className='tleft';l.textContent='締切まであと'+Math.ceil((e-now)/864e5)+'日';tt.append(l)}}});
+const f=document.querySelector('.tfilter');if(f){f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('.tart').forEach(a=>{a.hidden=!!b.dataset.f&&a.dataset.cat!==b.dataset.f})})}})();
+</script>'''
+
+
+def put_css(s, mark="/* トピックス */"):
+    if mark in s:
+        a = s.index(mark); b = s.index("</style>")
+        return s[:a] + TOPICS_CSS.strip() + "\n" + s[b:]
+    b = s.index("</style>")
+    return s[:b] + TOPICS_CSS + s[b:]
+
+
+def put_js(s):
+    s = re.sub(r'<script>\n\(\(\)=>\{const now=Date\.now\(\);document\.querySelectorAll\(\'\[data-date\]\'\).*?</script>\n?', "", s, flags=re.S)
+    i = s.rindex("</body>")
+    return s[:i] + NEW_JS + "\n" + s[i:]
+
+
+def main():
+    # トップページ
+    p = ROOT / "public/index.html"
+    s = p.read_text()
+    sec = top_section()
+    if "<!--TOPICS-->" in s:
+        s = re.sub(r"<!--TOPICS-->.*?<!--/TOPICS-->", lambda m: sec, s, flags=re.S)
+    else:
+        k = s.index('<section class="band strong"')
+        s = s[:k] + sec + "\n\n" + s[k:]
+    s = put_js(put_css(s))
+    p.write_text(s)
+
+    # 一覧ページ（太陽光ページをひな形にする）
+    body = topics_body()
+    (ROOT / "src/topics.body.html").write_text(body + "\n")
+    tp = ROOT / "public/topics/index.html"
+    base = tp.read_text() if tp.exists() else (ROOT / "public/saiene-shuchi/index.html").read_text()
+    i = base.index("<main"); j = base.index("</main>") + 7
+    t = base[:i] + body + base[j:]
+    if not tp.exists():
+        t = re.sub(r"<title>.*?</title>", "<title>トピックス｜沖縄・糸満のSanri行政書士事務所</title>", t)
+        t = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="法改正、受付期限、手続きの解説など、沖縄の土地と事業の手続き（農地転用・農振除外・開発許可・盛土規制法・太陽光の事前周知措置・行政書士法）に関わる情報をお知らせします。">', t)
+        t = t.replace("https://sanri-gyousei.com/saiene-shuchi/", "https://sanri-gyousei.com/topics/")
+        t = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="トピックス｜Sanri行政書士事務所">', t)
+        t = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="沖縄の土地と事業の手続きに関わる法改正・受付期限・解説をお知らせします。">', t)
+        t = t.replace('<meta property="og:type" content="article">', '<meta property="og:type" content="website">')
+    t = put_js(put_css(t))
+    tp.parent.mkdir(exist_ok=True)
+    tp.write_text(t)
+    print("ok", len(TOPICS))
+
+
+if __name__ == "__main__":
+    main()

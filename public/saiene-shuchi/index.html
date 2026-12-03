@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>太陽光の事前周知措置（再エネ特措法）｜沖縄・糸満のSanri行政書士事務所</title>
-<meta name="description" content="再エネ特措法にもとづく太陽光発電の事前周知措置・説明会を行政書士がサポート。対象の確認、100m範囲の図面、配付資料・回答文の作成から、名義変更などの変更認定申請まで対応します。">
+<meta name="description" content="再エネ特措法にもとづく太陽光発電の事前周知措置・説明会を、沖縄の行政書士が解説。説明会とのちがい、100mの範囲、配付資料に書くこと、周知文の例、発電所の売買・名義変更の注意点まで。資料作成・配付・変更認定申請に対応します。">
 <link rel="canonical" href="https://sanri-gyousei.com/saiene-shuchi/">
 <meta property="og:url" content="https://sanri-gyousei.com/saiene-shuchi/">
 <meta property="og:type" content="article">
@@ -243,6 +243,24 @@ th{width:6.5em}
 .mbar .tel{background:var(--sea2)}.mbar .mail{background:var(--tile)}
 body{padding-bottom:56px}
 }
+
+/* 太陽光ページ 追加分 */
+.toc{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;counter-reset:t}
+.toc li{counter-increment:t;border-bottom:1px solid var(--line);padding:10px 0}
+.toc li::before{content:counter(t,decimal-leading-zero);font-family:"Shippori Mincho B1",serif;font-weight:800;color:var(--tile);margin-right:12px}
+.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}
+.h3s{font-size:22px;margin:40px 0 14px}
+.tscroll{overflow-x:auto;margin-top:22px}
+.mtab.w td:last-child{white-space:normal}
+.mtab.w tbody th{width:9em;white-space:normal}
+.ex{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:0 10px 10px 0;padding:22px 26px;margin-top:22px;font-size:15px}
+.ex p{margin:0 0 12px}.ex p:last-child{margin-bottom:0}
+.ex-t{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:19px;text-align:center}
+.ex-t small{font-size:13px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--mute)}
+.ex-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0 0 12px}
+.ex-dl dt{font-weight:700}.ex-dl dd{margin:0}
+.btns.mt{margin-top:26px}
+@media(max-width:640px){.mtab.w tbody th{width:100%}.toc{grid-template-columns:1fr}.ex{padding:18px}.ex-dl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -272,6 +290,24 @@ body{padding-bottom:56px}
   </div>
 </section>
 
+<section class="band">
+  <div class="wrap narrow">
+    <h2>このページの内容</h2>
+    <ul class="toc">
+      <li><a href="#when">事前周知が必要になる場面</a></li>
+      <li><a href="#need">説明会か、事前周知か</a></li>
+      <li><a href="#range">知らせる範囲（何メートルまでか）</a></li>
+      <li><a href="#how">知らせ方と、残しておく記録</a></li>
+      <li><a href="#contents">配付資料に書くこと</a></li>
+      <li><a href="#sample">事前周知文の例</a></li>
+      <li><a href="#transfer">発電所の売買・名義変更のとき</a></li>
+      <li><a href="#notneeded">不要になる場合と、注意したい思い込み</a></li>
+      <li><a href="#faq">よくあるご質問</a></li>
+    </ul>
+    <p class="note">制度の大もとは、資源エネルギー庁「<a href="https://www.enecho.meti.go.jp/category/saving_and_new/saiene/kaitori/setsumeikai.html" target="_blank" rel="noopener">説明会及び事前周知措置</a>」のページと「説明会及び事前周知措置実施ガイドライン」（2024年2月策定、2025年4月・2026年4月改訂）です。このページは2026年12月時点の内容で書いています。改訂があるため、個別の案件では必ず最新の版で確認します。</p>
+  </div>
+</section>
+
 <section class="band vidband">
   <div class="wrap narrow">
     <h2>動画でわかる 事前周知措置</h2>
@@ -280,7 +316,7 @@ body{padding-bottom:56px}
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="when">
   <div class="wrap narrow">
     <h2>こんなときに必要です</h2>
     <ul class="checks">
@@ -289,6 +325,7 @@ body{padding-bottom:56px}
       <li>株式の取得などで、認定事業者の親会社などの「密接関係者」が変わる</li>
       <li>認定出力、または太陽光パネルの合計出力が、20%以上または50kW以上増える（前回の説明会・事前周知からの合計で判断）</li>
       <li>発電設備の設置場所を変える</li>
+      <li>計画を変えた結果、新たに説明会や事前周知が必要な規模・場所になる</li>
     </ul>
     <p class="note">相続による事業者の変更は、事前周知の対象になる「重要な事項の変更」から除かれています。</p>
   </div>
@@ -304,6 +341,144 @@ body{padding-bottom:56px}
       <article><span class="tag">説明会</span><h3>低圧でも説明会になる場合</h3><p>林地開発許可・盛土規制法の許可・砂防三法（砂防指定地・地すべり防止区域・急傾斜地崩壊危険区域）の許可が必要な場所、土砂災害警戒区域・土石流危険渓流、条例の保護エリアなど。許可が必要な場合は、許可申請の前にも説明会を開きます。また、敷地境界から100m以内に同じ事業者（グループ会社などを含む）の発電所があり、出力の合計が50kW以上になる場合も説明会が必要です。</p></article>
       <article><span class="tag">対象外</span><h3>住宅用・屋根設置</h3><p>出力10kW未満の住宅用太陽光と、建物の屋根に設置する太陽光は対象外です（屋根設置は、説明会等を行うよう努めることとされています）。</p></article>
     </div>
+
+    <h3 class="h3s">ふたつの手続きのちがい</h3>
+    <div class="tscroll">
+    <table class="mtab w">
+      <thead><tr><th scope="col"></th><th scope="col">説明会</th><th scope="col">事前周知措置</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">伝え方</th><td>会場で、口頭で説明し、その場で質問に答える</td><td>書面を配る（またはホームページに載せて、アドレスを回覧板などで知らせる）</td></tr>
+        <tr><th scope="row">事業者の出席</th><td>事業者自身の出席が必要</td><td>出席の場はない。書面の名義人は事業者</td></tr>
+        <tr><th scope="row">事前の案内</th><td>開催の2週間前までに、ポスティングなどで開催案内を配る</td><td>案内そのものが周知になる</td></tr>
+        <tr><th scope="row">記録</th><td>録音・録画、議事録、配付資料、概要報告書など</td><td>配付資料、配付した範囲の書面、質問と回答、概要報告書</td></tr>
+        <tr><th scope="row">伝える内容</th><td colspan="2">どちらも同じです。事業計画の概要、法令の遵守状況、土地の権原、工事の予定、関係者、影響と対策、廃棄まで、説明会で話す項目をすべて書面に盛り込みます。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout"><p>事前周知は「お知らせのチラシ」ではなく、説明会と同じ中身を書面で伝える手続きです。あいさつ文だけの1枚ものでは、要件を満たさないおそれがあります。</p></div>
+  </div>
+</section>
+
+<section class="band" id="range">
+  <div class="wrap narrow">
+    <h2>知らせる範囲は、敷地境界から測ります</h2>
+    <p class="lead">「近所の人」という感覚ではなく、発電所の敷地境界線からの水平距離で決まります。図面に円を描いて、その中の住まいを一軒ずつ拾い出します。</p>
+    <div class="tscroll">
+    <table class="mtab w">
+      <thead><tr><th scope="col">手続き</th><th scope="col">範囲の目安</th><th scope="col">補足</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">事前周知措置</th><td>敷地境界から100m以内</td><td>範囲内に住んでいる方（居住者）が対象です。住んでいる方がいないことを客観的に確認できれば、事前周知は不要になります。</td></tr>
+        <tr><th scope="row">説明会（低圧）</th><td>100m以内</td><td>隣接する土地・建物の所有者も対象になります。市町村への事前相談で範囲が広がることがあります。</td></tr>
+        <tr><th scope="row">説明会（高圧・特別高圧）</th><td>300m以内</td><td>同上</td></tr>
+        <tr><th scope="row">説明会（環境アセス対象）</th><td>1km以内</td><td>環境影響評価法の第一種事業の場合</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">当事務所では、公図や地図、必要に応じてドローンやGNSSで確認した現況をもとに、100mの範囲を図面にして配付先の一覧をつくります。「範囲内に住まいがない」と判断する場合も、その根拠を図面と写真で残します。</p>
+  </div>
+</section>
+
+<section class="band sandbg" id="how">
+  <div class="wrap narrow">
+    <h2>知らせ方と、残しておく記録</h2>
+    <p class="lead">方法は次のいずれかです。どの方法でも、再エネ特措法にもとづく周知であることを書面にはっきり書きます。</p>
+    <div class="tscroll">
+    <table class="mtab w">
+      <thead><tr><th scope="col">方法</th><th scope="col">やり方</th><th scope="col">気をつけること</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">ポスティング</th><td>範囲内の住まいの郵便受けに書面を入れる</td><td>配った日・配った先の記録を残します。表札や郵便受けがない住まいの扱いも記録します。</td></tr>
+        <tr><th scope="row">戸別訪問</th><td>訪問して、書面を渡しながら案内する</td><td>口頭だけで済ませず、必ず書面を渡し、その書面にそって説明します。</td></tr>
+        <tr><th scope="row">ホームページ＋回覧板・広報誌</th><td>事業者自身のホームページに内容を載せ、そのアドレスを回覧板や自治体の公報・広報誌に載せる</td><td>載せるのは事業者自身の主たるホームページです。回覧板・広報誌の掲載内容とホームページの掲載内容の両方を、申請時に出します。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">配付の作業（ポスティング・戸別訪問）は、当事務所で別途料金によりお引き受けします。配付した範囲と日付は、地図と一覧で記録してお渡しします。</p>
+  </div>
+</section>
+
+<section class="band" id="contents">
+  <div class="wrap narrow">
+    <h2>配付資料に書くこと</h2>
+    <p class="lead">ガイドラインが定める説明事項を、項目ごとにもれなく書きます。当事務所で資料をつくるときの構成は、おおむね次のとおりです。</p>
+    <div class="tscroll">
+    <table class="mtab w">
+      <thead><tr><th scope="col">項目</th><th scope="col">書く内容</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">表題・根拠</th><td>「再エネ特措法にもとづく事前周知措置」であること、事業者の名称・連絡先</td></tr>
+        <tr><th scope="row">事業の概要</th><td>電源の種類（太陽光）、設置の形態（地上設置など）、出力、設置場所、災害時に電気を使える可能性</td></tr>
+        <tr><th scope="row">場所と範囲</th><td>位置図、配置図、周知の範囲（100m）を示した図</td></tr>
+        <tr><th scope="row">法令の遵守状況</th><td>農地転用、林地開発、盛土規制、景観、市町村の条例などの手続きの要否と進み具合</td></tr>
+        <tr><th scope="row">土地の権原</th><td>所有・賃借など、土地を使う権利をどこまで得ているか</td></tr>
+        <tr><th scope="row">工事の予定</th><td>着工・運転開始の予定時期、工事の内容、工事車両の出入り</td></tr>
+        <tr><th scope="row">関係者</th><td>代表者・役員、主な出資者、保守点検の責任者</td></tr>
+        <tr><th scope="row">影響と対策</th><td>安全面（斜面・盛土切土・地盤・架台の強度）、雨水・排水、反射光、雑草、騒音、景観（保護エリアの場合）などと、その予防策</td></tr>
+        <tr><th scope="row">廃棄・撤去</th><td>廃棄費用の積み立て、パネルなどの処理方法、事業を終えるときの撤去</td></tr>
+        <tr><th scope="row">質問の受付</th><td>受付期間（周知から2週間以上）、質問の出し先、書面で回答すること</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">配付資料に書いた内容と、実際の事業の内容がちがうと、認定されない、または認定を取り消されるおそれがあります。図面と数字は申請書と一致させます。</p>
+  </div>
+</section>
+
+<section class="band sandbg" id="sample">
+  <div class="wrap narrow">
+    <h2>事前周知文の例</h2>
+    <p class="lead">新しく低圧の野立て太陽光を計画する場合の、書き出し部分の例です。実際の資料では、このあとに上の表の項目を続けます。</p>
+    <div class="ex">
+      <p class="ex-t">太陽光発電事業の計画についてのお知らせ<br><small>（再生可能エネルギー電気の利用の促進に関する特別措置法にもとづく事前周知措置）</small></p>
+      <p>近隣にお住まいの皆さまへ</p>
+      <p>このたび、当社は下記の場所で、太陽光発電所（出力○○kW）の設置を計画しています。国の固定価格買取制度（FIT）の認定申請にあたり、発電所の敷地から100m以内にお住まいの皆さまに、事業の内容と、周辺への影響およびその対策をお知らせします。</p>
+      <dl class="ex-dl">
+        <dt>設置場所</dt><dd>○○市○○字○○　○○番（別紙の位置図のとおり）</dd>
+        <dt>事業者</dt><dd>○○合同会社　代表社員　○○○○</dd>
+        <dt>工事の予定</dt><dd>着工 令和○年○月ごろ／運転開始 令和○年○月ごろ</dd>
+        <dt>ご質問の受付</dt><dd>令和○年○月○日から○月○日まで（郵送・メール・電話）</dd>
+      </dl>
+      <p>いただいたご質問には、書面で回答し、皆さまに同じ方法でお届けします。</p>
+    </div>
+    <h3 class="h3s">名義変更（事業譲渡）の場合の書き出し例</h3>
+    <div class="ex">
+      <p>下記の太陽光発電所について、売買にともない、発電事業を○○株式会社から○○合同会社へ引き継ぐ予定です。引継ぎにあたり、再エネ特措法にもとづき、事業の内容と今後の管理体制をお知らせします。なお、このお知らせは、現在の事業者と、引き継ぐ事業者の連名でお送りしています。</p>
+    </div>
+    <p class="note">上の文は一般的な例です。設備の状況、許可の要否、市町村の条例によって、書くべき内容は変わります。</p>
+  </div>
+</section>
+
+<section class="band" id="transfer">
+  <div class="wrap narrow">
+    <h2>発電所の売買・名義変更のとき</h2>
+    <p class="lead">中古の発電所の売買では、「名義を変える書類を出せば終わり」と考えて進めてしまい、決済のあとで事前周知が必要だとわかる、ということが起こりえます。</p>
+    <ol class="reqs">
+      <li><h3>周知できる時期が決まっている</h3><p>売買・事業譲渡の契約を結んだあと（対外発表がある場合はその後）から、変更認定申請の3か月前までに行います。契約前に済ませておくことはできません。</p></li>
+      <li><h3>売主と買主の連名で行う</h3><p>認定事業者を変える場合は、今の事業者と新しい事業者の双方の名義で周知します。売主さまの協力が欠かせません。</p></li>
+      <li><h3>申請まで3か月以上かかる</h3><p>周知のあと3か月たたないと変更認定申請ができません。売電収入をいつから買主が受け取るか、決済日の設定にも影響します。</p></li>
+    </ol>
+    <div class="tscroll">
+    <table class="mtab w">
+      <thead><tr><th scope="col">立場</th><th scope="col">お願いしたいこと</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">売主さま</th><td>設備ID・認定情報、ログイン情報の引継ぎ、連名での周知、これまでの点検・トラブルの記録</td></tr>
+        <tr><th scope="row">買主さま</th><td>引継ぎ後の管理体制（保守点検の責任者・緊急連絡先）、役員・出資者の情報、決済日と申請時期の調整</td></tr>
+        <tr><th scope="row">仲介会社さま</th><td>契約書のスケジュールに事前周知と3か月の期間を入れること、費用をどちらが負担するかの取り決め</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="btns mt"><a class="btn p" href="/#contact">名義変更のスケジュールを相談する</a></div>
+  </div>
+</section>
+
+<section class="band sandbg" id="notneeded">
+  <div class="wrap narrow">
+    <h2>不要になる場合と、注意したい思い込み</h2>
+    <ul class="checks">
+      <li>出力10kW未満の住宅用太陽光</li>
+      <li>建物の屋根に設置する太陽光（ただし、説明会等に努めることとされています）</li>
+      <li>相続による事業者の変更</li>
+      <li>敷地境界から100m以内に住んでいる方がいないことを、客観的に確認できる場合（事前周知措置）</li>
+      <li>出力の増加が20%未満かつ50kW未満など、「重要な事項の変更」にあたらない変更</li>
+    </ul>
+    <div class="callout"><p>「屋根の上だから」「小さいから」「名義を変えるだけだから」と自己判断せず、認定情報と設置の形態、近くに同じ事業者の発電所がないかを確かめてから判断します。カーポートや倉庫の上など、屋根設置にあたるかどうか迷う例もあります。</p></div>
   </div>
 </section>
 
@@ -315,9 +490,10 @@ body{padding-bottom:56px}
       <li><h3>どうやって知らせるか</h3><p>ポスティングや戸別訪問による書面の配付、またはホームページに掲載して、そのアドレスを回覧板や自治体の広報誌に載せる方法があります。</p></li>
       <li><h3>何を知らせるか</h3><p>事業計画の概要（事業者、出力、場所、法令の遵守状況、土地の権原、工事の概要、関係者など）と、安全面・景観・騒音・排水・反射光・雑草・廃棄といった影響と、その対策です。</p></li>
       <li><h3>いつまでに</h3><p>認定申請日（変更認定申請日）の3か月前までに行います。事業者を変更する場合は、譲渡などの契約を結んだあと（対外発表がある場合はその後）から、変更認定申請の3か月前までに行います。</p></li>
-      <li><h3>質問への対応</h3><p>周知のあと2週間以上、質問を受け付け、書面で誠実に回答します。</p></li>
+      <li><h3>質問への対応</h3><p>周知のあと2週間以上、質問を受け付け、書面で誠実に回答します。回答は、原則として周知と同じ方法でお届けします。</p></li>
+      <li><h3>申請で出すもの</h3><p>配付資料（またはホームページ・回覧板等の掲載内容）、周知した範囲がわかる書面、質問と回答、事前周知措置概要報告書です。内容に虚偽があると、認定されない、または取り消されるおそれがあります。</p></li>
     </ol>
-    <p class="note">出典：資源エネルギー庁「説明会及び事前周知措置実施ガイドライン」（2026年4月改訂）、<a href="https://www.enecho.meti.go.jp/category/saving_and_new/saiene/kaitori/setsumeikai.html" target="_blank" rel="noopener">なっとく！再生可能エネルギー「説明会及び事前周知措置」</a>。細かな要件は最新のガイドラインで確認します。</p>
+    <p class="note">出典：資源エネルギー庁「説明会及び事前周知措置実施ガイドライン」（2026年4月改訂）、<a href="https://www.enecho.meti.go.jp/category/saving_and_new/saiene/kaitori/setsumeikai.html" target="_blank" rel="noopener">なっとく！再生可能エネルギー「説明会及び事前周知措置」</a>。準備のときは、業界団体が公開している<a href="https://www.jpea.gr.jp/news/23486/" target="_blank" rel="noopener">説明会及び事前周知措置のチェックリスト</a>（JPEAのページ）でも確認しています。</p>
   </div>
 </section>
 
@@ -329,9 +505,24 @@ body{padding-bottom:56px}
       <article><h3>100m範囲の図面と配付先</h3><p>敷地境界から100mの範囲を図面に落とし、配付先を整理します。</p></article>
       <article><h3>配付資料・回答文案の作成</h3><p>ガイドラインの周知事項にそって配付資料を作り、いただいた質問への事業者さま名義の回答文案を作成します。</p></article>
       <article><h3>認定申請まで</h3><p>事前周知措置概要報告書などの添付書類をそろえ、事業者の変更などの変更認定申請まで続けて担当します。</p></article>
+      <article><h3>農地転用・開発許可とあわせて</h3><p>農地への設置では農地転用の許可、造成をともなう場合は盛土規制法などの手続きが関係します。配付資料に書く「法令の遵守状況」とそろうよう、あわせて進めます。</p></article>
+      <article><h3>配付の作業</h3><p>ポスティング・戸別訪問の作業も、別途料金でお引き受けします。配付の記録は申請に使える形で残します。</p></article>
     </div>
-    <p class="note">説明会は、事業者さまご本人の出席と説明が必要です。当事務所は資料作成や準備をお手伝いします。配付（ポスティング・戸別訪問）の作業も、別途料金でお引き受けします。</p>
-    <div style="display:none">
+    <p class="note">説明会は、事業者さまご本人の出席と説明が必要です。当事務所は資料作成や準備をお手伝いします。</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap narrow">
+    <h2>よくあるご質問</h2>
+    <div class="faq">
+      <details><summary>事前周知をしないで認定申請するとどうなりますか？</summary><p>説明会や事前周知措置が必要な案件では、それ自体が認定の要件です。実施していなければ認定を受けられません。名義変更の場合は、変更認定が受けられず、事業の引継ぎが進まないことになります。</p></details>
+      <details><summary>100m以内に家が1軒もありません。何もしなくてよいですか？</summary><p>100m以内に住んでいる方がいないことを客観的に確認できれば、事前周知措置は不要です。ただし、空き家に見えて実際は住んでいる、範囲の測り方がちがう、ということもあるため、図面と現地で確かめ、その記録を残しておくことをおすすめします。</p></details>
+      <details><summary>チラシ1枚を配れば足りますか？</summary><p>枚数の決まりはありませんが、説明会で話すべき項目をすべて書く必要があります。事業の概要、法令の状況、土地の権原、工事の予定、関係者、影響と対策、廃棄まで書くと、通常は数ページになります。</p></details>
+      <details><summary>質問が来なかった場合はどうなりますか？</summary><p>受付期間に質問がなかったことを概要報告書に記録します。質問が来た場合は、書面で回答し、原則として周知と同じ方法でお届けします。</p></details>
+      <details><summary>売主の協力が得られないと、名義変更できませんか？</summary><p>認定事業者を変える場合の周知は、今の事業者と新しい事業者の双方の名義で行うこととされています。売主さまの協力が必要になるため、売買契約の段階で取り決めておくことが大切です。</p></details>
+      <details><summary>配付だけ、資料作成だけの依頼もできますか？</summary><p>はい。資料作成のみ、配付の作業のみ、認定申請までの一式など、必要な範囲でお引き受けします。配付の作業は別途料金です。</p></details>
+      <details><summary>費用はどのくらいかかりますか？</summary><p>周知の範囲（配付先の数）、図面の要否、名義変更などの申請まで含めるかで変わります。所在地と出力、予定している手続きをうかがったうえで、報酬額と実費をお見積りしてからお引き受けします。</p></details>
     </div>
   </div>
 </section>
@@ -339,7 +530,7 @@ body{padding-bottom:56px}
 <section class="band cta2">
   <div class="wrap narrow">
     <h2>ご相談・お見積りのご依頼</h2>
-    <p>発電所の所在地と出力、予定している手続き（新規認定・名義変更など）をお知らせください。必要な手続きとスケジュールを確認したうえで、報酬額と実費をお見積りします。</p>
+    <p>発電所の所在地と出力、予定している手続き（新規認定・名義変更など）をお知らせください。必要な手続きとスケジュールを確認したうえで、報酬額と実費をお見積りします。名義変更では周知から申請まで3か月以上かかるため、売買契約の前後でお早めにご連絡ください。</p>
     <div class="btns"><a class="btn p" href="/#contact">お問い合わせフォームへ</a><a class="btn g" href="tel:09018732786">090-1873-2786</a></div>
   </div>
 </section>

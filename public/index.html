@@ -210,6 +210,47 @@ body{padding-bottom:56px}
 .notice2 .nb{background:#fff;color:var(--sea);font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px}
 .notice2 .nd{font-family:"Shippori Mincho B1",serif;font-size:26px;font-weight:800;color:#f6b6a3}
 .vnote{font-size:14px;color:#b9d0d1;margin-top:18px}
+
+/* トピックス */
+.topics{background:var(--bg);border-bottom:1px solid var(--line)}
+.thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.tvk{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.2em;color:var(--tile);margin:0 0 4px;font-size:15px}
+.tall{font-weight:700;text-decoration:none;color:var(--tile);white-space:nowrap}.tall:hover{text-decoration:underline}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:stretch}
+.tfeat{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(24px,3vw,36px);border-radius:14px;text-decoration:none;color:#fff;overflow:hidden;
+background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shadow:0 10px 30px rgba(10,58,67,.25);transition:transform .2s,box-shadow .2s}
+.tfeat::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(201,69,42,.35)}
+.tfeat::before{content:"";position:absolute;right:30px;top:-40px;width:120px;height:120px;border-radius:50%;border:2px dashed rgba(255,255,255,.18)}
+.tfeat:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(10,58,67,.32)}
+.tfeat time{color:#b9d0d1}
+.tft{position:relative;z-index:1;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.4}
+.tfl{position:relative;z-index:1;color:#d3e3e4;font-size:15px}
+.tgo{position:relative;z-index:1;margin-top:auto;font-weight:700;color:#f6b6a3}
+.tmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;position:relative;z-index:1}
+.tmeta time,.tlist time{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.04em}
+.tchip{display:inline-block;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;line-height:1.8;white-space:nowrap}
+.c-seido{background:var(--tile);color:#fff}.c-kigen{background:#e0b32e;color:#1d1a0c}.c-kaisetsu{background:#2f8a7a;color:#fff}.c-oshirase{background:#6b7f82;color:#fff}
+.tnew{display:inline-block;background:#f5e400;color:#1d1a0c;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-left:2px}
+.tlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.tlist a{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:baseline;gap:6px 14px;padding:16px 28px 16px 4px;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:background .15s}
+.tlist a::after{content:"→";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--tile);font-weight:700;transition:right .15s}
+.tlist a:hover{background:var(--sand)}.tlist a:hover::after{right:2px}
+.tlist time{color:var(--mute)}.tlist .tmeta{gap:8px;flex-wrap:nowrap}.tlist .tnew{margin-left:0}
+.tt{font-weight:500}
+.tleft{display:inline-block;color:var(--tile);font-weight:700;font-size:13px;margin-left:6px;white-space:nowrap}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+@media(max-width:560px){.tlist a{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tfeat,.tlist a,.tlist a::after{transition:none}.tfeat:hover{transform:none}}
+/* 一覧ページ */
+.tfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tfilter button{min-height:40px;font-size:14px;padding:0 16px;border-radius:999px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.tfilter button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.tart{border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:0 12px 12px 0;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
+.tart[data-cat=seido]{border-left-color:var(--tile)}.tart[data-cat=kigen]{border-left-color:#e0b32e}.tart[data-cat=kaisetsu]{border-left-color:#2f8a7a}.tart[data-cat=oshirase]{border-left-color:#6b7f82}
+.tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}
+.tart p{margin:0 0 10px}.tart .tl{font-weight:500}
+.tart:target{box-shadow:0 0 0 3px rgba(201,69,42,.35)}
+.btn.sm{min-height:42px;font-size:15px;padding:0 18px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -304,6 +345,30 @@ body{padding-bottom:56px}
     </div>
   </div>
 </section>
+
+<!--TOPICS-->
+<section class="band topics" id="topics" aria-labelledby="h-topics">
+  <div class="wrap">
+    <div class="thead"><div><p class="tvk">TOPICS</p><h2 id="h-topics">トピックス</h2></div><a class="tall" href="/topics/">すべて見る →</a></div>
+    <p class="lead">法改正や受付期限、手続きの解説など、土地と事業の手続きに関わる新しい情報をお知らせします。</p>
+    <div class="tgrid">
+      <a class="tfeat" href="/saiene-shuchi/" data-date="2026-12-03">
+        <span class="tmeta"><time datetime="2026-12-03">2026.12.03</time><span class="tchip c-kaisetsu">解説</span></span>
+        <span class="tft">太陽光の事前周知措置　配付資料に書くことと周知文の例を掲載しました</span>
+        <span class="tfl">FIT・FIPの認定申請や発電所の名義変更の前に必要な「事前周知措置」。説明会とのちがい、100mの範囲の測り方、配付資料の項目、周知文の書き出し例、売買のときの注意点までまとめました。</span>
+        <span class="tgo">読む →</span>
+      </a>
+      <ul class="tlist">
+      <li><a href="/nouchi-tenyou/" data-date="2026-12-03"><span class="tmeta"><time datetime="2026-12-03">2026.12.03</time><span class="tchip c-oshirase">お知らせ</span></span><span class="tt">農地転用（農地法4条・5条許可）の報酬の目安を掲載しました</span></a></li>
+      <li><a href="/topics/#nanjo-noushin" data-date="2026-12-02" data-end="2027-02-05T16:00:00+09:00"><span class="tmeta"><time datetime="2026-12-02">2026.12.02</time><span class="tchip c-kigen">期限・受付</span></span><span class="tt">南城市　農振除外・編入の申出の受付（令和8年12月7日〜令和9年2月5日）</span></a></li>
+      <li><a href="/topics/#morido-okinawa" data-date="2026-10-01"><span class="tmeta"><time datetime="2026-10-01">2026.10.01</time><span class="tchip c-seido">制度改正</span></span><span class="tt">沖縄県で盛土規制法の運用が始まりました（令和8年10月1日）</span></a></li>
+      <li><a href="/topics/#saiene-gl-2026" data-date="2026-04-01"><span class="tmeta"><time datetime="2026-04-01">2026.04.01</time><span class="tchip c-seido">制度改正</span></span><span class="tt">説明会及び事前周知措置実施ガイドラインが改訂されました（2026年4月）</span></a></li>
+      <li><a href="/topics/#gyoseishoshi-hou" data-date="2026-01-01"><span class="tmeta"><time datetime="2026-01-01">2026.01.01</time><span class="tchip c-seido">制度改正</span></span><span class="tt">改正行政書士法が施行されました（令和8年1月1日）</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!--/TOPICS-->
 
 <section class="band strong" aria-labelledby="h-strong">
   <div class="wrap">
@@ -521,5 +586,16 @@ if(now>e){n.remove();return}
 const t=now<s?s:e;n.querySelector('.nmsg').textContent=now<s?'受付開始まで':'締切まで';n.querySelector('.nd').textContent=Math.ceil((t-now)/864e5);})();
 </script>
 <nav class="mbar" aria-label="お問い合わせ"><a class="tel" href="tel:09018732786">📞 電話する</a><a class="mail" href="/#contact">✉ 相談フォーム</a></nav>
+<script>
+(()=>{const now=Date.now();document.querySelectorAll('[data-date]').forEach(a=>{
+const d=Date.parse(a.dataset.date+'T00:00:00+09:00');
+const m=a.querySelector('.tmeta')||a;const t=m.querySelector('time');
+if(now-d<14*864e5&&now>=d&&t){const s=document.createElement('span');s.className='tnew';s.textContent='NEW';t.after(s)}
+if(a.dataset.end){const e=Date.parse(a.dataset.end);const tt=a.querySelector('.tt');
+if(now>e){a.closest('li')&&a.closest('li').remove()}else if(tt){const l=document.createElement('span');l.className='tleft';l.textContent='締切まであと'+Math.ceil((e-now)/864e5)+'日';tt.append(l)}}});
+const f=document.querySelector('.tfilter');if(f){f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+document.querySelectorAll('.tart').forEach(a=>{a.hidden=!!b.dataset.f&&a.dataset.cat!==b.dataset.f})})}})();
+</script>
 </body>
 </html>
