@@ -86,8 +86,8 @@ def section():
     k = w[0]
     data = json.dumps({x["d"]: [x["q"], x["who"], x["src"], x["m"]] for x in w}, ensure_ascii=False)
     return f'''<!--KOTOBA-->
-<section class="kotoba" aria-labelledby="h-kotoba">
-  <div class="wrap">
+<div class="kotoba" role="region" aria-labelledby="h-kotoba">
+  <div class="kw">
     <p class="kh" id="h-kotoba"><span>今日のことば</span><time id="k-date"></time></p>
     <figure>
       <blockquote id="k-q">{e(k["q"])}</blockquote>
@@ -95,7 +95,7 @@ def section():
       <p class="km" id="k-m">{e(k["m"])}</p>
     </figure>
   </div>
-</section>
+</div>
 <script>
 (()=>{{const K={data};
 const now=new Date(Date.now()+9*3600e3);const ds=now.toISOString().slice(0,10);
@@ -107,21 +107,19 @@ $('k-date').textContent=(now.getUTCMonth()+1)+'月'+now.getUTCDate()+'日';}})()
 
 
 CSS = '''/* 今日のことば */
-.kotoba{background:var(--sea2);color:#fff;padding:14px max(5vw,16px);position:relative;overflow:hidden}
-.kotoba::before{content:"\\201C";position:absolute;left:max(5vw,16px);top:4px;font-family:"Shippori Mincho B1",serif;font-size:96px;line-height:1;color:rgba(242,164,143,.18);pointer-events:none}
-.kotoba .wrap{position:relative;padding-left:44px}
-.kotoba .wrap{max-width:1180px}
-.kh{display:inline-flex;align-items:center;gap:8px;margin:0 14px 0 0;font-size:12px;letter-spacing:.08em;color:#f2a48f;font-weight:700;vertical-align:middle}
+.kotoba{background:var(--sea2);color:#fff;border-radius:12px;padding:14px 18px 14px 58px;position:relative;overflow:hidden}
+.kotoba::before{content:"\\201C";position:absolute;left:12px;top:4px;font-family:"Shippori Mincho B1",serif;font-size:84px;line-height:1;color:rgba(242,164,143,.22);pointer-events:none}
+.kh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;letter-spacing:.08em;color:#f2a48f;font-weight:700}
 .kh span{border:1px solid rgba(242,164,143,.6);border-radius:999px;padding:0 10px}
 .kh time{color:#b9d0d1;font-weight:500;letter-spacing:.02em}
-.kotoba figure{margin:0;display:inline}
-.kotoba blockquote{display:inline;margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:16px;line-height:1.7}
-.kotoba figcaption{display:inline;margin-left:10px;font-size:12px}
+.kotoba figure{margin:0}
+.kotoba blockquote{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:16px;line-height:1.6;word-break:auto-phrase}
+.kotoba figcaption{margin-top:2px;font-size:12px}
 .kotoba figcaption #k-who{font-weight:700}
 .kotoba figcaption #k-who::before{content:"— ";color:#f2a48f}
 .kotoba figcaption #k-src{color:#b9d0d1;margin-left:6px}
 .km{margin:4px 0 0;color:#b9d0d1;font-size:12px}
-@media(max-width:640px){.kotoba::before{font-size:84px;top:2px}.kotoba .wrap{padding-left:0}.kotoba{padding-top:22px}.kh{display:flex;margin:0 0 4px}.kotoba blockquote{font-size:15px}.kotoba figcaption{display:block;margin:2px 0 0}}
+@media(max-width:640px){.kotoba{padding-left:18px}.kotoba::before{left:6px;font-size:72px}}
 '''
 
 
@@ -130,11 +128,7 @@ def main():
     p = ROOT / "public/index.html"
     s = p.read_text()
     sec = section()
-    if "<!--KOTOBA-->" in s:
-        s = re.sub(r"<!--KOTOBA-->.*?<!--/KOTOBA-->", lambda m: sec, s, flags=re.S)
-    else:
-        k = s.index("<!--/TOPICS-->") + len("<!--/TOPICS-->")
-        s = s[:k] + "\n" + sec + s[k:]
+    s = re.sub(r"<!--KOTOBA-->.*?<!--/KOTOBA-->", lambda m: sec, s, flags=re.S)
     if "/* 今日のことば */" in s:
         a = s.index("/* 今日のことば */"); b = s.index("/* トピックス */")
         s = s[:a] + CSS + s[b:]

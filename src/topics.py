@@ -74,7 +74,7 @@ def href_of(t):
     return t.get("href") if t["cat"] in ("kaisetsu", "oshirase") and t.get("href") else f"/topics/#{t['id']}"
 
 
-def top_section():
+def top_section(kotoba=""):
     f, rest = TOPICS[0], TOPICS[1:6]
     rows = "\n".join(
         f'      <li><a href="{href_of(t)}" data-date="{t["date"]}"{endattr(t)}>'
@@ -92,9 +92,12 @@ def top_section():
         <span class="tfl">{e(f["lead"])}</span>
         <span class="tgo">読む →</span>
       </a>
+      <div class="tright">
       <ul class="tlist">
 {rows}
       </ul>
+{kotoba}
+      </div>
     </div>
   </div>
 </section>
@@ -150,7 +153,8 @@ TOPICS_CSS = '''
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .tvk{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.2em;color:var(--tile);margin:0 0 4px;font-size:15px}
 .tall{font-weight:700;text-decoration:none;color:var(--tile);white-space:nowrap}.tall:hover{text-decoration:underline}
-.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:stretch}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:start}
+.tright{display:flex;flex-direction:column;gap:18px}
 .tfeat{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(24px,3vw,36px);border-radius:14px;text-decoration:none;color:#fff;overflow:hidden;
 background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shadow:0 10px 30px rgba(10,58,67,.25);transition:transform .2s,box-shadow .2s}
 .tfeat::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:28px solid rgba(201,69,42,.35)}
@@ -218,7 +222,11 @@ def main():
     # トップページ
     p = ROOT / "public/index.html"
     s = p.read_text()
-    sec = top_section()
+    km = re.search(r"<!--KOTOBA-->.*?<!--/KOTOBA-->", s, flags=re.S)
+    kotoba = km.group(0) if km else "<!--KOTOBA--><!--/KOTOBA-->"
+    if km:
+        s = s[:km.start()] + s[km.end():]
+    sec = top_section(kotoba)
     if "<!--TOPICS-->" in s:
         s = re.sub(r"<!--TOPICS-->.*?<!--/TOPICS-->", lambda m: sec, s, flags=re.S)
     else:
