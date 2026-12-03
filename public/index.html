@@ -211,6 +211,26 @@ body{padding-bottom:56px}
 .notice2 .nd{font-family:"Shippori Mincho B1",serif;font-size:26px;font-weight:800;color:#f6b6a3}
 .vnote{font-size:14px;color:#b9d0d1;margin-top:18px}
 
+/* 取扱業務の挿絵 */
+.card{position:relative;--i1:light-dark(#0d4a55,#7fc7cf);--i2:#c9452a}
+.card.wide{--i1:#ffffff;--i2:#f2a48f}
+.card .ill{position:absolute;top:18px;right:20px;width:108px;height:auto;overflow:visible}
+.card.wide .ill,.card.survey .ill{width:96px;top:14px}
+.card h3{word-break:auto-phrase}
+.card .ill *{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.card .ill .a{stroke:var(--i1)}.card .ill .b{stroke:var(--i2)}
+.card .ill .d{stroke-dasharray:4 5}
+.card>.no,.card>h3{padding-right:112px}
+.card.wide>.no,.card.wide>h3,.card.survey>.no,.card.survey>h3{padding-right:104px}
+.js-ill .card .ill :not(.d){stroke-dasharray:1;stroke-dashoffset:1}
+.js-ill .card .ill .d{opacity:0}
+.js-ill .card .ill.go :not(.d){animation:illdraw 1.8s cubic-bezier(.4,0,.2,1) forwards}
+.js-ill .card .ill.go .b:not(.d){animation-delay:.5s}
+.js-ill .card .ill.go .d{animation:illfade .8s 1.2s forwards}
+@keyframes illdraw{to{stroke-dashoffset:0}}
+@keyframes illfade{to{opacity:1}}
+@media(max-width:640px){.card .ill,.card.wide .ill,.card.survey .ill{width:80px;top:14px;right:12px}.card>.no,.card>h3,.card.wide>.no,.card.wide>h3,.card.survey>.no,.card.survey>h3{padding-right:86px}}
+@media(prefers-reduced-motion:reduce){.js-ill .card .ill *{stroke-dasharray:none!important;stroke-dashoffset:0!important;opacity:1!important;animation:none!important}.js-ill .card .ill .d{stroke-dasharray:4 5!important}}
 /* トピックス */
 .topics{background:var(--bg);border-bottom:1px solid var(--line)}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
@@ -425,7 +445,7 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
     <h2 id="h-svc">取扱業務</h2>
     <p class="lead">土地の許認可を中心に、事業者・法人の手続きを幅広くお手伝いします。複数の法令が絡む案件も、窓口ごとの協議をまとめて進めます。</p>
     <div class="svc">
-      <article class="card wide">
+      <article class="card wide"><svg class="ill" viewBox="0 0 140 100" role="img" aria-label="区画と農地、宅地の線画"><path class="a" d="M10 20 L62 14 L66 58 L14 64 Z" pathLength="1"/><path class="a" d="M18 27 L61 22" pathLength="1"/><path class="a" d="M19 37 L62 32" pathLength="1"/><path class="a" d="M20 47 L63 42" pathLength="1"/><path class="a" d="M21 56 L64 51" pathLength="1"/><path class="a" d="M62 14 L118 22 L112 66 L66 58 Z" pathLength="1"/><path class="b" d="M80 52 L80 40 L90 32 L100 40 L100 52 Z" pathLength="1"/><path class="b" d="M87 52 v-6 h6 v6" pathLength="1"/><circle class="b" cx="10" cy="20" r="2.6" pathLength="1"/><circle class="b" cx="62" cy="14" r="2.6" pathLength="1"/><circle class="b" cx="118" cy="22" r="2.6" pathLength="1"/><circle class="b" cx="112" cy="66" r="2.6" pathLength="1"/><circle class="b" cx="66" cy="58" r="2.6" pathLength="1"/><circle class="b" cx="14" cy="64" r="2.6" pathLength="1"/></svg>
         <span class="no">主力業務</span>
         <h3>土地開発・農地法務</h3>
         <p>農地を宅地・駐車場・資材置場などに使いたい、市街化調整区域で事業用地を確保したい。関係法令の調査から各課協議、申請までワンストップで対応します。農地の売買・贈与・貸し借り（3条）、転用（4条・5条）をはじめ、農地法の許可・届出は全般にお任せください。</p>
@@ -433,7 +453,7 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
           <li>農地法の許可全般</li><li>3条許可（売買・贈与・賃貸借）</li><li><a href="/nouchi-tenyou/">4条・5条許可（転用）</a></li><li>市街化区域内の転用届出</li><li>一時転用</li><li>転用事業計画の変更</li><li>賃貸借の解約許可（18条）</li><li>非農地証明</li><li><a href="/noushin-jogai/">農振除外</a></li><li>都市計画法 開発許可</li><li>道路位置指定</li><li>沖縄県県土保全条例</li><li>市町村の開発指導要綱</li><li>景観条例の事前届出</li><li>赤土等流出防止条例</li><li>盛土規制法</li>
         </ul>
       </article>
-      <article class="card survey">
+      <article class="card survey"><svg class="ill" viewBox="0 0 140 100" role="img" aria-label="ドローンとGNSS測量の線画"><path class="a" d="M34 18 h12 v8 h-12 Z" pathLength="1"/><path class="a" d="M34 18 L26 12 M46 18 L54 12 M34 26 L26 32 M46 26 L54 32" pathLength="1"/><ellipse class="a" cx="26" cy="12" rx="7" ry="2" pathLength="1"/><ellipse class="a" cx="54" cy="12" rx="7" ry="2" pathLength="1"/><ellipse class="a" cx="26" cy="32" rx="7" ry="2" pathLength="1"/><ellipse class="a" cx="54" cy="32" rx="7" ry="2" pathLength="1"/><path class="b d" d="M40 27 L22 82 M40 27 L60 82" pathLength="1"/><path class="a" d="M100 44 L90 84 M100 44 L110 84 M100 44 V84" pathLength="1"/><path class="a" d="M91 40 h18" pathLength="1"/><path class="a" d="M100 40 v-5" pathLength="1"/><path class="b" d="M90 26 Q100 17 110 26" pathLength="1"/><path class="b" d="M84 19 Q100 4 116 19" pathLength="1"/><path class="a" d="M8 84 H132" pathLength="1"/></svg>
         <span class="no">測量</span>
         <h3>ドローン測量・GNSS測量・トータルステーション測量・GoPro測量・360°カメラ測量</h3>
         <div class="split">
@@ -449,25 +469,25 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
           </ol>
         </div>
       </article>
-      <article class="card">
+      <article class="card"><svg class="ill" viewBox="0 0 140 100" role="img" aria-label="太陽光パネルと周知範囲の線画"><path class="a" d="M20 60 L60 40 L90 48 L50 70 Z" pathLength="1"/><path class="a" d="M33.3 53.3 L63.3 63.3 M46.7 46.7 L76.7 56.7 M35 65 L75 45" pathLength="1"/><path class="a" d="M50 70 v10 M90 48 v14 M20 60 v10" pathLength="1"/><circle class="b" cx="112" cy="22" r="8" pathLength="1"/><path class="b" d="M112 8 v-4 M112 40 v-4 M126 22 h4 M94 22 h4 M122 12 l3 -3 M99 35 l3 -3 M122 32 l3 3 M99 9 l3 3" pathLength="1"/><path class="b d" d="M6 90 A70 34 0 0 1 134 90" pathLength="1"/></svg>
         <span class="no">再エネ</span>
         <h3>太陽光発電の名義変更・営農型太陽光</h3>
         <p>発電所の売買や相続で所有者が変わったときの名義変更（事業計画の変更認定申請）を代行します。電力会社との契約変更や土地の権利関係の確認に加え、地域住民への周知措置や住民説明会の準備・資料作成・当日の対応まで含めてサポート。営農型太陽光発電設備（ソーラーシェアリング）の名義変更にも対応します。</p>
         <ul class="tags"><li>太陽光 名義変更（売買・相続）</li><li>FIT/FIP 変更認定申請</li><li>電力会社の契約名義変更</li><li><a href="/saiene-shuchi/">周知措置</a></li><li>住民説明会の対応</li><li>事業計画変更</li><li>営農型太陽光発電設備の名義変更</li><li>営農計画・設備配置</li></ul>
       </article>
-      <article class="card">
+      <article class="card"><svg class="ill" viewBox="0 0 140 100" role="img" aria-label="建設機械と書類の線画"><path class="a" d="M18 74 h40 a6 6 0 0 1 0 12 h-40 a6 6 0 0 1 0 -12 Z" pathLength="1"/><path class="a" d="M22 74 v-16 h22 l6 8 v8" pathLength="1"/><path class="a" d="M26 62 h10 v8 h-10 Z" pathLength="1"/><path class="a" d="M50 66 L70 40 L86 50" pathLength="1"/><path class="a" d="M86 50 l6 10 l-11 1 Z" pathLength="1"/><path class="b" d="M100 18 h22 l8 8 v40 h-30 Z" pathLength="1"/><path class="b" d="M122 18 v8 h8" pathLength="1"/><path class="b" d="M106 34 h18 M106 42 h18 M106 50 h10" pathLength="1"/><circle class="b" cx="121" cy="58" r="4.5" pathLength="1"/></svg>
         <span class="no">事業者支援</span>
         <h3>企業支援・建設機械・産業廃棄物</h3>
         <p>設備投資の税制優遇・金融支援につながる計画の策定や、産業廃棄物収集運搬業（積替え保管を含む）、中間処理・最終処分などの処分業の許可等を取り扱います。建設機械を担保にした融資などに必要な、建設機械の打刻申請（建設機械抵当法）にも対応します。行政庁による打刻の申請も承ります。</p>
         <ul class="tags"><li>先端設備等導入計画</li><li>経営力向上計画</li><li>産廃収集運搬業（新規・更新・変更）</li><li>積替え保管</li><li>中間処理</li><li>処分業の許可</li><li>建設機械の打刻申請</li><li>行政庁による打刻の申請</li></ul>
       </article>
-      <article class="card">
+      <article class="card"><svg class="ill" viewBox="0 0 140 100" role="img" aria-label="寺院の屋根と墓石の線画"><path class="a" d="M8 46 Q24 42 32 28 H68 Q76 42 92 46" pathLength="1"/><path class="a" d="M36 28 L50 19 L64 28" pathLength="1"/><path class="a" d="M24 48 V76 M76 48 V76" pathLength="1"/><path class="a" d="M42 76 V60 H58 V76" pathLength="1"/><path class="a" d="M12 76 H88" pathLength="1"/><path class="b" d="M104 82 V64 Q108 60 112 64 V82 M118 82 V60 Q122 56 126 60 V82" pathLength="1"/><path class="b" d="M98 82 H132" pathLength="1"/></svg>
         <span class="no">宗教法人</span>
         <h3>宗教法人・墓地埋葬</h3>
         <p>宗教法人の設立や規則変更、墓地・納骨堂の経営許可、改葬の手続きまで、所轄庁との協議を含めて対応します。境内建物・境内地の固定資産税、不動産取得税、登録免許税の非課税申請（非課税願い）もお任せください。</p>
         <ul class="tags"><li>宗教法人の設立・規則変更</li><li>墓地・納骨堂の許可</li><li>改葬手続</li><li>固定資産税の非課税申請</li><li>不動産取得税の非課税申請</li><li>登録免許税の非課税申請</li></ul>
       </article>
-      <article class="card">
+      <article class="card"><svg class="ill" viewBox="0 0 140 100" role="img" aria-label="行政庁の建物と書類の線画"><path class="a" d="M12 82 H92 M16 77 H88" pathLength="1"/><path class="a" d="M26 73 V48 M40 73 V48 M54 73 V48 M68 73 V48 M82 73 V48" pathLength="1"/><path class="a" d="M20 47 H88 M20 42 H88" pathLength="1"/><path class="a" d="M54 42 V18" pathLength="1"/><path class="b" d="M54 19 h13 v9 h-13" pathLength="1"/><path class="b" d="M104 28 h18 l6 6 v28 h-24 Z" pathLength="1"/><path class="b" d="M110 42 h12 M110 49 h12" pathLength="1"/><path class="b" d="M112 70 C108 82 100 84 95 77" pathLength="1"/><path class="b" d="M95 77 l1 -7 M95 77 l7 -1" pathLength="1"/></svg>
         <span class="no">不服申立て</span>
         <h3>行政不服申立て代理</h3>
         <p>許可申請が不許可になった、処分の内容に納得できない。特定行政書士として審査請求などの手続きを代理します。行政機関への要望書の作成もお手伝いします。</p>
@@ -596,6 +616,11 @@ if(now>e){a.closest('li')&&a.closest('li').remove()}else if(tt){const l=document
 const f=document.querySelector('.tfilter');if(f){f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
 f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 document.querySelectorAll('.tart').forEach(a=>{a.hidden=!!b.dataset.f&&a.dataset.cat!==b.dataset.f})})}})();
+</script>
+<script>
+(()=>{const r=document.documentElement;if(!('IntersectionObserver' in window))return;r.classList.add('js-ill');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.35});
+document.querySelectorAll('.card .ill').forEach(el=>io.observe(el));})();
 </script>
 </body>
 </html>
