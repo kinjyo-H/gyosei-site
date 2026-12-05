@@ -414,5 +414,6 @@ else{d.textContent='0';hm.textContent='';lbl.textContent='受付は終了しま�
 const pct=Math.max(0,Math.min(100,(now-s)/(e-s)*100));bar.style.width=pct+'%';m.setAttribute('aria-valuenow',Math.round(pct));});}
 tick();setInterval(tick,1000);})();
 </script>
+<script>if(location.hostname==="sanri-gyousei.com"&&navigator.sendBeacon){navigator.sendBeacon("/_v",location.pathname)}</script>
 </body>
 </html>

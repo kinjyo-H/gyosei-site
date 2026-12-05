@@ -1,0 +1,28 @@
+// 閲覧数カウンター（sanri-gyousei.com）
+// 各ページの末尾のスクリプトが /_v にページのパスを送り、日付（日本時間）とパスごとの件数を D1（sanri-views）に記録する。
+// クッキー・IPアドレスなどの個人の情報は記録しない。ページ本体は今までどおり public/ の静的ファイルを返す。
+const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly/i;
+const KNOWN = new Set(["/", "/topics/", "/nouchi-tenyou/", "/noushin-jogai/", "/saiene-shuchi/", "/404"]);
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/_v") {
+      if (request.method === "POST" && env.VIEWS) {
+        try {
+          const ua = request.headers.get("user-agent") || "";
+          let path = (await request.text()).slice(0, 100);
+          if (!KNOWN.has(path)) path = "(その他)";
+          if (!BOT.test(ua)) {
+            const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+            await env.VIEWS.prepare(
+              "INSERT INTO views (day, path, n) VALUES (?1, ?2, 1) ON CONFLICT(day, path) DO UPDATE SET n = n + 1"
+            ).bind(day, path).run();
+          }
+        } catch (e) { /* 記録に失敗しても閲覧者には影響させない */ }
+      }
+      return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

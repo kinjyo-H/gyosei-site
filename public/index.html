@@ -648,6 +648,7 @@ const t=now<s?s:e;n.querySelector('.nmsg').textContent=now<s?'受付開始まで
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}}),{threshold:.35});
 document.querySelectorAll('.card .ill').forEach(el=>io.observe(el));})();
 </script>
+<script>if(location.hostname==="sanri-gyousei.com"&&navigator.sendBeacon){navigator.sendBeacon("/_v",location.pathname)}</script>
 <script>
 (()=>{const now=Date.now();document.querySelectorAll('[data-date]').forEach(a=>{
 const d=Date.parse(a.dataset.date+'T00:00:00+09:00');

@@ -1,11 +1,18 @@
 {
   // Sanri行政書士事務所 ホームページ（sanri-gyousei.com）
   // public/ フォルダの中身をそのまま公開する静的サイト
+  // src/worker.js は /_v（閲覧数の記録）だけを受け持つ。ほかのページは静的ファイルをそのまま返す。
   "name": "gyosei-site",
   "compatibility_date": "2026-11-01",
+  "main": "./src/worker.js",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/_v"]
+  },
+  "d1_databases": [
+    { "binding": "VIEWS", "database_name": "sanri-views", "database_id": "2b67b6b3-add1-4b55-acf6-fb7b1998d9fa" }
+  ]
 }
