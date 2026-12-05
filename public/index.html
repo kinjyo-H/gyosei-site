@@ -282,7 +282,8 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 .tfilter button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 .tart{border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:0 12px 12px 0;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
 .tart[data-cat=seido]{border-left-color:var(--tile)}.tart[data-cat=kigen]{border-left-color:#e0b32e}.tart[data-cat=kaisetsu]{border-left-color:#2f8a7a}.tart[data-cat=oshirase]{border-left-color:#6b7f82}
-.tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}
+.tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}.tart h2 a{color:inherit;text-decoration:none}.tart h2 a:hover{text-decoration:underline}
+.tback{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 28px}.trel{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.trel li{border-bottom:1px solid var(--line)}.trel a{display:block;padding:12px 4px;text-decoration:none}.trel a:hover{background:var(--sand)}.trel time{color:var(--mute);font-size:14px;margin-right:10px}
 .tart p{margin:0 0 10px}.tart .tl{font-weight:500}
 .tart:target{box-shadow:0 0 0 3px rgba(201,69,42,.35)}
 .btn.sm{min-height:42px;font-size:15px;padding:0 18px;margin-top:6px}
@@ -387,7 +388,7 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
     <div class="thead"><div><p class="tvk">TOPICS</p><h2 id="h-topics">トピックス</h2></div><a class="tall" href="/topics/">すべて見る →</a></div>
     <p class="lead">法改正や受付期限、手続きの解説など、土地と事業の手続きに関わる新しい情報をお知らせします。</p>
     <div class="tgrid">
-      <a class="tfeat" href="/topics/#jikoyou-jutaku-kanwa" data-date="2026-12-05">
+      <a class="tfeat" href="/topics/jikoyou-jutaku-kanwa/" data-date="2026-12-05">
         <span class="tmeta"><time datetime="2026-12-05">2026.12.05</time><span class="tchip c-kaisetsu">解説</span></span>
         <span class="tft">糸満市など7市町村の市街化調整区域　自己用住宅の許可要件が緩和される区域があります</span>
         <span class="tfl">豊見城市・糸満市・西原町・南風原町・八重瀬町・北中城村・中城村の市街化調整区域の一部は、自分が住む一戸建て住宅に限って、開発許可などの要件が緩和される区域に指定されています。区域は地図で決まっているため、まず土地が区域内かどうかの確認が必要です。</span>
@@ -398,8 +399,8 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
       <li><a href="/saiene-shuchi/" data-date="2026-12-03"><span class="tmeta"><time datetime="2026-12-03">2026.12.03</time><span class="tchip c-kaisetsu">解説</span></span><span class="tt">太陽光の事前周知措置　配付資料に書くことと周知文の例を掲載しました</span></a></li>
       <li><a href="/saiene-shuchi/#price" data-date="2026-12-03"><span class="tmeta"><time datetime="2026-12-03">2026.12.03</time><span class="tchip c-oshirase">お知らせ</span></span><span class="tt">太陽光の事前周知措置の報酬の目安を掲載しました</span></a></li>
       <li><a href="/nouchi-tenyou/" data-date="2026-12-03"><span class="tmeta"><time datetime="2026-12-03">2026.12.03</time><span class="tchip c-oshirase">お知らせ</span></span><span class="tt">農地転用（農地法4条・5条許可）の報酬の目安を掲載しました</span></a></li>
-      <li><a href="/topics/#nanjo-noushin" data-date="2026-12-02" data-end="2027-02-05T16:00:00+09:00"><span class="tmeta"><time datetime="2026-12-02">2026.12.02</time><span class="tchip c-kigen">期限・受付</span></span><span class="tt">南城市　農振除外・編入の申出の受付（令和8年12月7日〜令和9年2月5日）</span></a></li>
-      <li><a href="/topics/#morido-okinawa" data-date="2026-10-01"><span class="tmeta"><time datetime="2026-10-01">2026.10.01</time><span class="tchip c-seido">制度改正</span></span><span class="tt">沖縄県で盛土規制法の運用が始まりました（令和8年10月1日）</span></a></li>
+      <li><a href="/topics/nanjo-noushin/" data-date="2026-12-02" data-end="2027-02-05T16:00:00+09:00"><span class="tmeta"><time datetime="2026-12-02">2026.12.02</time><span class="tchip c-kigen">期限・受付</span></span><span class="tt">南城市　農振除外・編入の申出の受付（令和8年12月7日〜令和9年2月5日）</span></a></li>
+      <li><a href="/topics/morido-okinawa/" data-date="2026-10-01"><span class="tmeta"><time datetime="2026-10-01">2026.10.01</time><span class="tchip c-seido">制度改正</span></span><span class="tt">沖縄県で盛土規制法の運用が始まりました（令和8年10月1日）</span></a></li>
       </ul>
 <!--KOTOBA-->
 <div class="kotoba" role="region" aria-labelledby="h-kotoba">

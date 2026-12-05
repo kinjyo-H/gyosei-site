@@ -79,7 +79,10 @@ def endattr(t):
 
 
 def href_of(t):
-    return t.get("href") if t["cat"] in ("kaisetsu", "oshirase") and t.get("href") else f"/topics/#{t['id']}"
+    return t.get("href") if t["cat"] in ("kaisetsu", "oshirase") and t.get("href") else f"/topics/{t['id']}/"
+
+
+SITE = "https://sanri-gyousei.com"
 
 
 def top_section(kotoba=""):
@@ -124,7 +127,7 @@ def topics_body():
                        for s in (t.get("src"), t.get("src2")) if s)
         arts.append(f'''    <article class="tart" id="{t["id"]}" data-cat="{t["cat"]}" data-date="{t["date"]}">
       <p class="tmeta"><time datetime="{t["date"]}">{jdate(t["date"])}</time>{chip(t["cat"])}</p>
-      <h2>{e(t["title"])}</h2>
+      <h2><a href="/topics/{t["id"]}/">{e(t["title"])}</a></h2>
       <p class="tl">{e(t["lead"])}</p>
       {body}
       {"".join(links)}{srcs}
@@ -193,7 +196,8 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 .tfilter button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
 .tart{border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:0 12px 12px 0;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
 .tart[data-cat=seido]{border-left-color:var(--tile)}.tart[data-cat=kigen]{border-left-color:#e0b32e}.tart[data-cat=kaisetsu]{border-left-color:#2f8a7a}.tart[data-cat=oshirase]{border-left-color:#6b7f82}
-.tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}
+.tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}.tart h2 a{color:inherit;text-decoration:none}.tart h2 a:hover{text-decoration:underline}
+.tback{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 28px}.trel{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.trel li{border-bottom:1px solid var(--line)}.trel a{display:block;padding:12px 4px;text-decoration:none}.trel a:hover{background:var(--sand)}.trel time{color:var(--mute);font-size:14px;margin-right:10px}
 .tart p{margin:0 0 10px}.tart .tl{font-weight:500}
 .tart:target{box-shadow:0 0 0 3px rgba(201,69,42,.35)}
 .btn.sm{min-height:42px;font-size:15px;padding:0 18px;margin-top:6px}
@@ -224,6 +228,121 @@ def put_js(s):
     s = re.sub(r'<script>\n\(\(\)=>\{const now=Date\.now\(\);document\.querySelectorAll\(\'\[data-date\]\'\).*?</script>\n?', "", s, flags=re.S)
     i = s.rindex("</body>")
     return s[:i] + NEW_JS + "\n" + s[i:]
+
+
+def jsonld(obj):
+    import json
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False) + '</script>'
+
+
+def crumbs(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u}
+                                for i, (n, u) in enumerate(items)]}
+
+
+def put_ld(s, blocks):
+    # <!--LD-->〜<!--/LD--> の間を差し替える（なければ </head> の前に入れる）
+    ld = "<!--LD-->" + "".join(blocks) + "<!--/LD-->"
+    if "<!--LD-->" in s:
+        return re.sub(r"<!--LD-->.*?<!--/LD-->", lambda m: ld, s, flags=re.S)
+    i = s.index("</head>")
+    return s[:i] + ld + "\n" + s[i:]
+
+
+def set_meta(s, title, desc, url, ogtype):
+    a = html.escape
+    s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{a(title)}</title>", s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{a(desc)}">', s, count=1)
+    s = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">', s, count=1)
+    s = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">', s, count=1)
+    s = re.sub(r'<meta property="og:type" content="[^"]*">', f'<meta property="og:type" content="{ogtype}">', s, count=1)
+    s = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: f'<meta property="og:title" content="{a(title)}">', s, count=1)
+    s = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: f'<meta property="og:description" content="{a(desc)}">', s, count=1)
+    return s
+
+
+def short(txt, n=118):
+    return txt if len(txt) <= n else txt[:n - 1] + "…"
+
+
+def article_main(t):
+    body = "".join(f"<p>{e(p)}</p>" for p in t["body"])
+    links = f'<a class="btn p sm" href="{t["href"]}">{e(t["more"])} →</a>' if t.get("href") else ""
+    srcs = "".join(f'<span class="src">出典：<a href="{s[1]}" target="_blank" rel="noopener">{e(s[0])}</a></span>'
+                   for s in (t.get("src"), t.get("src2")) if s)
+    rel = "".join(f'<li><a href="/topics/{r["id"]}/"><time datetime="{r["date"]}">{jdate(r["date"])}</time>{e(r["title"])}</a></li>'
+                  for r in [x for x in TOPICS if x["id"] != t["id"]][:4])
+    return f'''<main id="top">
+<section class="phero">
+  <div class="wrap narrow">
+    <p class="crumb"><a href="/">トップ</a> ／ <a href="/topics/">トピックス</a> ／ {e(short(t["title"], 24))}</p>
+    <p class="kicker">TOPICS</p>
+    <h1>{e(t["title"])}</h1>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap narrow">
+    <article class="tart" data-cat="{t["cat"]}" data-date="{t["date"]}">
+      <p class="tmeta"><time datetime="{t["date"]}">{jdate(t["date"])}</time>{chip(t["cat"])}</p>
+      <p class="tl">{e(t["lead"])}</p>
+      {body}
+      {links}{srcs}
+    </article>
+    <p class="note">掲載日時点の情報です。制度や運用は変わることがあるため、手続きの前に最新の情報を確認します。</p>
+    <div class="tback"><a class="tall" href="/topics/">← トピックス一覧へ</a></div>
+    <h2>ほかのトピックス</h2>
+    <ul class="trel">{rel}</ul>
+  </div>
+</section>
+<section class="band cta2">
+  <div class="wrap narrow">
+    <h2>ご相談・お見積りのご依頼</h2>
+    <p>この内容がご自身の土地や事業に関係するかどうか、所在地と計画をお知らせいただければ確認します。報酬額と実費は、事前にお見積りします。</p>
+    <div class="btns"><a class="btn p" href="/#contact">お問い合わせフォームへ</a><a class="btn g" href="tel:09018732786">090-1873-2786</a></div>
+  </div>
+</section>
+</main>'''
+
+
+def article_ld(t):
+    url = f"{SITE}/topics/{t['id']}/"
+    return [jsonld({"@context": "https://schema.org", "@type": "Article", "headline": t["title"][:110],
+                    "description": t["lead"], "datePublished": t["date"] + "T09:00:00+09:00",
+                    "dateModified": t["date"] + "T09:00:00+09:00", "inLanguage": "ja",
+                    "mainEntityOfPage": url, "image": SITE + "/og.jpg",
+                    "author": {"@type": "Organization", "name": "Sanri行政書士事務所", "url": SITE + "/"},
+                    "publisher": {"@type": "Organization", "name": "Sanri行政書士事務所", "url": SITE + "/"}}),
+            jsonld(crumbs([("トップ", "/"), ("トピックス", "/topics/"), (t["title"], f"/topics/{t['id']}/")]))]
+
+
+def write_articles(base):
+    keep = set()
+    for t in TOPICS:
+        keep.add(t["id"])
+        s = set_meta(base, f'{t["title"]}｜Sanri行政書士事務所', short(t["lead"]),
+                     f"{SITE}/topics/{t['id']}/", "article")
+        i = s.index("<main"); j = s.index("</main>") + 7
+        s = put_ld(s[:i] + article_main(t) + s[j:], article_ld(t))
+        d = ROOT / "public/topics" / t["id"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(s)
+    # TOPICS から消えた記事のページを片づける
+    for d in (ROOT / "public/topics").iterdir():
+        if d.is_dir() and d.name not in keep and (d / "index.html").exists():
+            (d / "index.html").unlink(); d.rmdir()
+
+
+def update_sitemap():
+    p = ROOT / "public/sitemap.xml"
+    s = p.read_text()
+    rows = "".join(f"  <url>\n    <loc>{SITE}/topics/{t['id']}/</loc>\n    <lastmod>{t['date']}</lastmod>\n  </url>\n" for t in TOPICS)
+    block = "  <!--TOPICS-->\n" + rows + "  <!--/TOPICS-->\n"
+    if "<!--TOPICS-->" in s:
+        s = re.sub(r"  <!--TOPICS-->\n.*?  <!--/TOPICS-->\n", lambda m: block, s, flags=re.S)
+    else:
+        i = s.index("</urlset>"); s = s[:i] + block + s[i:]
+    p.write_text(s)
 
 
 def main():
@@ -258,8 +377,13 @@ def main():
         t = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="沖縄の土地と事業の手続きに関わる法改正・受付期限・解説をお知らせします。">', t)
         t = t.replace('<meta property="og:type" content="article">', '<meta property="og:type" content="website">')
     t = put_js(put_css(t))
+    t = put_ld(t, [jsonld(crumbs([("トップ", "/"), ("トピックス", "/topics/")]))])
     tp.parent.mkdir(exist_ok=True)
     tp.write_text(t)
+
+    # 記事ごとのページ（/topics/<id>/）とサイトマップ
+    write_articles(t)
+    update_sitemap()
     print("ok", len(TOPICS))
 
 

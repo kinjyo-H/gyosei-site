@@ -12,7 +12,7 @@ export default {
         try {
           const ua = request.headers.get("user-agent") || "";
           let path = (await request.text()).slice(0, 100);
-          if (!KNOWN.has(path)) path = "(その他)";
+          if (!KNOWN.has(path) && !/^\/topics\/[a-z0-9-]{1,60}\/$/.test(path)) path = "(その他)";
           if (!BOT.test(ua)) {
             const day = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
             await env.VIEWS.prepare(

@@ -20,4 +20,38 @@
     <loc>https://sanri-gyousei.com/topics/</loc>
     <lastmod>2026-12-05</lastmod>
   </url>
+  <!--TOPICS-->
+  <url>
+    <loc>https://sanri-gyousei.com/topics/jikoyou-jutaku-kanwa/</loc>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/saiene-guide/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/saiene-fee/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/nouchi-fee/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/nanjo-noushin/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/morido-okinawa/</loc>
+    <lastmod>2026-10-01</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/saiene-gl-2026/</loc>
+    <lastmod>2026-04-01</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/gyoseishoshi-hou/</loc>
+    <lastmod>2026-01-01</lastmod>
+  </url>
+  <!--/TOPICS-->
 </urlset>
