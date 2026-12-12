@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sanri-gyousei.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://sanri-gyousei.com/noushin-jogai/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://sanri-gyousei.com/topics/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <!--TOPICS-->
   <url>
@@ -78,8 +78,16 @@
     <lastmod>2026-10-01</lastmod>
   </url>
   <url>
+    <loc>https://sanri-gyousei.com/topics/kendo-hozen-jourei/</loc>
+    <lastmod>2026-07-07</lastmod>
+  </url>
+  <url>
     <loc>https://sanri-gyousei.com/topics/saiene-gl-2026/</loc>
     <lastmod>2026-04-01</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/ichishitei-douro-shoumei/</loc>
+    <lastmod>2026-03-10</lastmod>
   </url>
   <url>
     <loc>https://sanri-gyousei.com/topics/gyoseishoshi-hou/</loc>
