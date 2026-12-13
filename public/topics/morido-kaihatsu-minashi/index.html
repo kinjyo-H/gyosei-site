@@ -32,7 +32,7 @@
 --sea:#0d4a55;--sea2:#0a3a43;--tile:#c9452a;--sand:light-dark(#f3eee4,#132a2f);--line:light-dark(#dfe4e3,#24413f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:"Shippori Mincho B1",serif;line-height:1.3;text-wrap:balance;margin:0}
@@ -51,12 +51,15 @@ nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;op
 nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);opacity:1}
 nav a.cta{background:var(--tile);opacity:1;font-weight:700}
 
+/* 押したときの反応 */
+.btn:active,button:active,nav a:active,.mbar a:active,.vcard:active,.tfeat:active,.tlist a:active{filter:brightness(.9)}
+
 /* hero */
-.hero{position:relative;background:var(--sea);color:#fff;min-height:min(86vh,720px);display:flex;align-items:flex-end;overflow:hidden}
+.hero{position:relative;background:var(--sea);color:#fff;min-height:min(86vh,720px);min-height:min(86svh,720px);display:flex;align-items:flex-end;overflow:hidden}
 .hero .map{position:absolute;inset:0;width:100%;height:100%}
 .hero-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,80px) max(5vw,16px)}
-.panel{--pp:clamp(24px,4vw,44px);max-width:640px;background:rgba(7,40,47,.82);backdrop-filter:blur(4px);border-left:4px solid var(--tile);padding:var(--pp)}
-.kicker{font-size:15px;color:#f2c7b9;margin:0 0 12px}
+.panel{--pp:clamp(24px,4vw,44px);max-width:640px;background:rgba(7,40,47,.82);backdrop-filter:blur(4px);padding:var(--pp)}
+.kicker{font-size:15px;color:#f2c7b9;margin:12px 0 0}
 .hero h1{font-size:clamp(30px,4.6vw,50px);line-height:1.2}
 .hero p.sub{margin:18px 0 26px;color:#d3e3e4;font-size:17px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -184,7 +187,7 @@ th{width:6.5em}
 .checks{list-style:none;padding:0;margin:0}
 .checks li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative}
 .checks li::before{content:"";position:absolute;left:6px;top:20px;width:12px;height:7px;border-left:3px solid var(--tile);border-bottom:3px solid var(--tile);transform:rotate(-45deg)}
-.callout{border-left:4px solid var(--tile);background:var(--bg);padding:16px 22px;margin-top:24px;border-radius:0 8px 8px 0}
+.callout{border:1px solid var(--tile);background:var(--bg);padding:16px 22px;margin-top:24px;border-radius:8px}
 .callout p{margin:0}
 .reqs{list-style:none;padding:0;margin:28px 0 0;counter-reset:r;display:grid;gap:14px}
 .reqs li{border:1px solid var(--line);border-radius:10px;padding:20px 22px 20px 74px;position:relative}
@@ -227,8 +230,8 @@ th{width:6.5em}
 @media(max-width:640px){.mtab,.mtab tbody,.mtab tr,.mtab td,.mtab tbody th{display:block;width:100%}.mtab thead{display:none}.mtab tr{border-bottom:2px solid var(--line);padding:8px 0}.mtab td,.mtab tbody th{border:0;padding:4px 12px}.mtab td:last-child{white-space:normal}.cd-d{font-size:52px}}
 .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .kinds article{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--bg)}
-.kinds .tag{display:inline-block;background:var(--sea);color:#fff;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:700}
-.kinds h3{font-size:19px;margin:10px 0 6px}.kinds p{margin:0;color:var(--mute)}
+.kinds .tag{display:inline-block;background:var(--sea);color:#fff;border-radius:6px;padding:2px 10px;font-size:14px;font-weight:700;margin:0 0 8px}
+.kinds h3{font-size:19px;margin:0 0 8px}.kinds p{margin:0;color:var(--mute)}
 .tags.big{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin-top:18px}
 .tags.big li{background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:6px 12px}
 @media(max-width:640px){.kinds{grid-template-columns:1fr}}
@@ -253,7 +256,7 @@ body{padding-bottom:56px}
 .tscroll{overflow-x:auto;margin-top:22px}
 .mtab.w td:last-child{white-space:normal}
 .mtab.w tbody th{width:9em;white-space:normal}
-.ex{background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--sea);border-radius:0 10px 10px 0;padding:22px 26px;margin-top:22px;font-size:15px}
+.ex{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-top:22px;font-size:15px}
 .ex p{margin:0 0 12px}.ex p:last-child{margin-bottom:0}
 .ex-t{font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:19px;text-align:center}
 .ex-t small{font-size:13px;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--mute)}
@@ -265,7 +268,6 @@ body{padding-bottom:56px}
 /* トピックス */
 .topics{background:var(--bg);border-bottom:1px solid var(--line)}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.tvk{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.2em;color:var(--tile);margin:0 0 4px;font-size:15px}
 .tall{font-weight:700;text-decoration:none;color:var(--tile);white-space:nowrap}.tall:hover{text-decoration:underline}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:start}
 .tright{display:flex;flex-direction:column;gap:18px}
@@ -279,14 +281,14 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 .tfl{position:relative;z-index:1;color:#d3e3e4;font-size:15px}
 .tgo{position:relative;z-index:1;margin-top:auto;font-weight:700;color:#f6b6a3}
 .tmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;position:relative;z-index:1}
-.tmeta time,.tlist time{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.04em}
+.tmeta time,.tlist time{font-variant-numeric:tabular-nums;font-size:14px}
 .tchip{display:inline-block;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;line-height:1.8;white-space:nowrap}
-.c-seido{background:var(--tile);color:#fff}.c-kigen{background:#e0b32e;color:#1d1a0c}.c-kaisetsu{background:#2f8a7a;color:#fff}.c-oshirase{background:#6b7f82;color:#fff}
-.tnew{display:inline-block;background:#f5e400;color:#1d1a0c;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-left:2px}
+.c-seido{background:var(--tile);color:#fff}.c-kigen{background:#e0b32e;color:#1d1a0c}.c-kaisetsu{background:#287a6b;color:#fff}.c-oshirase{background:#5f7377;color:#fff}
+.tnew{display:inline-block;background:#f5e400;color:#1d1a0c;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;margin-left:2px}
 .tlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .tlist a{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:baseline;gap:6px 14px;padding:16px 28px 16px 4px;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:background .15s}
-.tlist a::after{content:"→";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--tile);font-weight:700;transition:right .15s}
-.tlist a:hover{background:var(--sand)}.tlist a:hover::after{right:2px}
+.tlist a::after{content:"→";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--tile);font-weight:700;transition:transform .15s}
+.tlist a:hover{background:var(--sand)}.tlist a:hover::after{transform:translate(4px,-50%)}
 .tlist time{color:var(--mute)}.tlist .tmeta{gap:8px;flex-wrap:nowrap}.tlist .tnew{margin-left:0}
 .tt{font-weight:500}
 .tleft{display:inline-block;color:var(--tile);font-weight:700;font-size:13px;margin-left:6px;white-space:nowrap}
@@ -297,8 +299,7 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 .tfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .tfilter button{min-height:40px;font-size:14px;padding:0 16px;border-radius:999px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .tfilter button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-.tart{border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:0 12px 12px 0;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
-.tart[data-cat=seido]{border-left-color:var(--tile)}.tart[data-cat=kigen]{border-left-color:#e0b32e}.tart[data-cat=kaisetsu]{border-left-color:#2f8a7a}.tart[data-cat=oshirase]{border-left-color:#6b7f82}
+.tart{border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
 .tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}.tart h2 a{color:inherit;text-decoration:none}.tart h2 a:hover{text-decoration:underline}
 .tback{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 28px}.trel{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.trel li{border-bottom:1px solid var(--line)}.trel a{display:block;padding:12px 4px;text-decoration:none}.trel a:hover{background:var(--sand)}.trel time{color:var(--mute);font-size:14px;margin-right:10px}
 .tart p{margin:0 0 10px}.tart .tl{font-weight:500}
@@ -327,7 +328,6 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 <section class="phero">
   <div class="wrap narrow">
     <p class="crumb"><a href="/">トップ</a> ／ <a href="/topics/">トピックス</a> ／ 沖縄県の盛土規制法　開発許可を受けた工事でも、…</p>
-    <p class="kicker">TOPICS</p>
     <h1>沖縄県の盛土規制法　開発許可を受けた工事でも、中間検査・定期報告や擁壁の除却などの届出が必要な場合があります</h1>
   </div>
 </section>
@@ -337,10 +337,10 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
       <p class="tmeta"><time datetime="2026-10-01">2026.10.01</time><span class="tchip c-kaisetsu">解説</span></p>
       <p class="tl">沖縄県の盛土規制法の説明会資料（令和8年7月）では、都市計画法の開発許可を受けた工事は盛土規制法の許可申請と完了検査が不要になる一方、中間検査と定期報告は該当する場合に必要とされています。擁壁などを除却する工事や、公共施設用地を宅地・農地に転用したときの届出も別に定められています。</p>
       <p>沖縄県建築指導課盛土対策班の「令和8年度 沖縄県盛土規制法説明会」資料では、都市計画法第29条第1項・第2項の開発許可を受けた場合、盛土規制法の許可申請、完了検査、特定盛土等規制区域での工事の届出は不要とされています。一方、中間検査と定期報告は「該当する場合必要」とされています。中間検査は、排水施設を設置して見えなくなる部分がある一定規模以上の工事が対象で、定期報告は、工事期間が3か月を超える一定規模以上の工事について3か月ごとに行うものです。資料の流れ図では、開発許可の審査と完了検査は開発許可の窓口、中間検査と定期報告は県に出す形になっています。</p><p>また、規制区域の中で、高さが2mを超える擁壁や崖面崩壊防止施設、地表水などを排除する排水施設、地滑り抑止ぐいなどの全部または一部を除却する工事は、着手の前に届出が必要です（盛土規制法第21条第3項・第40条第3項）。公共施設用地を宅地または農地に転用したときは、転用した日から14日以内の届出が必要です（同法第21条第4項・第40条第4項）。なお、この資料は那覇市を除く県内の運用についてのもので、那覇市の運用は那覇市に確認するよう書かれています。</p><p>開発許可を受ければ盛土規制法の手続はすべて済む、と考えていると、工事中の検査や報告、古い擁壁を撤去するときの届出が漏れることがあります。宅地の分譲や資材置場の造成、古い擁壁のやり替えを含む計画では、工事の期間・規模・擁壁の高さを早めに整理し、どの手続が残るかを工事の段取りに組み込んでおくことをおすすめします。資料には説明会の内容に変更が生じることがあるとも書かれているため、手続の前に県の最新の取扱いを確かめてください。</p>
-      <a class="btn p sm" href="/morido-kisei/">盛土規制法の手続のページへ →</a><span class="src">出典：<a href="https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/040/342/r8-7shiryou_1.pdf" target="_blank" rel="noopener">沖縄県「令和8年度 沖縄県盛土規制法説明会」資料（PDF）</a></span>
+      <a class="btn p sm" href="/morido-kisei/">盛土規制法の手続のページへ</a><span class="src">出典：<a href="https://www.pref.okinawa.lg.jp/_res/projects/default_project/_page_/001/040/342/r8-7shiryou_1.pdf" target="_blank" rel="noopener">沖縄県「令和8年度 沖縄県盛土規制法説明会」資料（PDF）</a></span>
     </article>
     <p class="note">掲載日時点の情報です。制度や運用は変わることがあるため、手続きの前に最新の情報を確認します。</p>
-    <div class="tback"><a class="tall" href="/topics/">← トピックス一覧へ</a></div>
+    <div class="tback"><a class="tall" href="/topics/">トピックス一覧へ戻る</a></div>
     <h2>ほかのトピックス</h2>
     <ul class="trel"><li><a href="/topics/jikoyou-jutaku-kanwa/"><time datetime="2026-12-05">2026.12.05</time>糸満市など7市町村の市街化調整区域　自己用住宅の許可要件が緩和される区域があります</a></li><li><a href="/topics/saiene-guide/"><time datetime="2026-12-03">2026.12.03</time>太陽光の事前周知措置　配付資料に書くことと周知文の例を掲載しました</a></li><li><a href="/topics/saiene-fee/"><time datetime="2026-12-03">2026.12.03</time>太陽光の事前周知措置の報酬の目安を掲載しました</a></li><li><a href="/topics/nouchi-fee/"><time datetime="2026-12-03">2026.12.03</time>農地転用（農地法4条・5条許可）の報酬の目安を掲載しました</a></li></ul>
   </div>
@@ -358,16 +358,16 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 <footer>
   <div class="wrap">
     <div style="display:flex;gap:12px;align-items:center"><span class="mk mk44"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%2224%208%20338%20518%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22gw%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%2262%22%20y1%3D%22252%22%20x2%3D%22160%22%20y2%3D%22175%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23cd900e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f3db66%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22gc%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22160%22%20y1%3D%220%22%20x2%3D%22326%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23cd900e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f3db66%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22gs%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%220%22%20y1%3D%22219%22%20x2%3D%220%22%20y2%3D%22521%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f4e26a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23cd900e%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22gr%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22276%22%20y1%3D%220%22%20x2%3D%22356%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23cd900e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f3db66%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22gl%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22185%22%20y1%3D%220%22%20x2%3D%22210%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23d49d1e%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e6be44%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpolygon%20points%3D%22155%2C148%2044.5%2C212%2080%2C261%20167%2C207%22%20fill%3D%22url%28%23gw%29%22/%3E%3Cpolygon%20points%3D%22149%2C119%2029%2C191%2044.5%2C212%20155%2C148%22%20fill%3D%22%23289081%22/%3E%3Cpolygon%20points%3D%22160%2C95%20165.8%2C122%20317%2C122%20326%2C97%22%20fill%3D%22url%28%23gc%29%22/%3E%3Cpolygon%20points%3D%22165.8%2C122%20317%2C122%20288%2C202%20183%2C202%22%20fill%3D%22%23289081%22/%3E%3Cpolygon%20points%3D%22209%2C50%20185%2C63%20187%2C79%20211%2C79%22%20fill%3D%22url%28%23gl%29%22/%3E%3Cpolygon%20points%3D%22251%2C25%20209%2C50%20211%2C79%20256%2C79%22%20fill%3D%22%23289081%22/%3E%3Cpolygon%20points%3D%22327%2C13%20271%2C45%20271%2C79%20342%2C37%22%20fill%3D%22%23289081%22/%3E%3Cpolygon%20points%3D%22356%2C57%20342%2C37%20271%2C79%20321%2C79%22%20fill%3D%22url%28%23gr%29%22/%3E%3Cpolygon%20points%3D%22184%2C219%20214%2C219%20180%2C521%20151%2C521%22%20fill%3D%22url%28%23gs%29%22/%3E%3Cpolygon%20points%3D%22213.911%2C219%20216.511%2C219%20182.989%2C521%20180.389%2C521%22%20fill%3D%22%23289081%22/%3E%3Cpolygon%20points%3D%22271.311%2C219%20273.911%2C219%20240.389%2C521%20237.789%2C521%22%20fill%3D%22%23289081%22/%3E%3Cpolygon%20points%3D%22222.8%2C219%20265.5%2C219%20232%2C521%20189.3%2C521%22%20fill%3D%22%23289081%22/%3E%3Cpolygon%20points%3D%22222.1%2C473%20232.7%2C473%20230.9%2C488.4%20220.3%2C488.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22201.1%2C473%20211.7%2C473%20209.9%2C488.4%20199.3%2C488.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22213.1%2C456%20223.7%2C456%20221.9%2C471.4%20211.3%2C471.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22226.1%2C440%20236.7%2C440%20234.9%2C455.4%20224.3%2C455.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22204.1%2C440%20214.7%2C440%20212.9%2C455.4%20202.3%2C455.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22218.1%2C409%20228.7%2C409%20226.9%2C424.4%20216.3%2C424.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22209.1%2C393%20219.7%2C393%20217.9%2C408.4%20207.3%2C408.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22231.1%2C392%20241.7%2C392%20239.9%2C407.4%20229.3%2C407.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22221.1%2C377%20231.7%2C377%20229.9%2C392.4%20219.3%2C392.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22236.1%2C346%20246.7%2C346%20244.9%2C361.4%20234.3%2C361.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22214.1%2C346%20224.7%2C346%20222.9%2C361.4%20212.3%2C361.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22227.1%2C330%20237.7%2C330%20235.9%2C345.4%20225.3%2C345.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22239.1%2C313%20249.7%2C313%20247.9%2C328.4%20237.3%2C328.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22217.1%2C313%20227.7%2C313%20225.9%2C328.4%20215.3%2C328.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22231.1%2C283%20241.7%2C283%20239.9%2C298.4%20229.3%2C298.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22244.1%2C266%20254.7%2C266%20252.9%2C281.4%20242.3%2C281.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22222.1%2C266%20232.7%2C266%20230.9%2C281.4%20220.3%2C281.4%22%20fill%3D%22%23f5e400%22/%3E%3Cpolygon%20points%3D%22235.1%2C250%20245.7%2C250%20243.9%2C265.4%20233.3%2C265.4%22%20fill%3D%22%23f5e400%22/%3E%3C/svg%3E" alt=""></span><div><strong>Sanri行政書士事務所</strong><br>沖縄県糸満市字糸満1942-19 1階<br>沖縄県行政書士会 所属　登録番号 第18471744号</div></div>
-    <div>© Sanri Administrative Scrivener Office. All Rights Reserved.</div>
+    <div>© Sanri行政書士事務所</div>
   </div>
 </footer>
-<nav class="mbar" aria-label="お問い合わせ"><a class="tel" href="tel:09018732786">📞 電話する</a><a class="mail" href="/#contact">✉ 相談フォーム</a></nav>
+<nav class="mbar" aria-label="お問い合わせ"><a class="tel" href="tel:09018732786"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>電話する</a><a class="mail" href="/#contact"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>相談フォーム</a></nav>
 <script>if(location.hostname==="sanri-gyousei.com"&&navigator.sendBeacon){navigator.sendBeacon("/_v",location.pathname)}</script>
 <script>
 (()=>{const now=Date.now();document.querySelectorAll('[data-date]').forEach(a=>{
 const d=Date.parse(a.dataset.date+'T00:00:00+09:00');
 const m=a.querySelector('.tmeta')||a;const t=m.querySelector('time');
-if(now-d<14*864e5&&now>=d&&t){const s=document.createElement('span');s.className='tnew';s.textContent='NEW';t.after(s)}
+if(now-d<14*864e5&&now>=d&&t){const s=document.createElement('span');s.className='tnew';s.textContent='新着';t.after(s)}
 if(a.dataset.end){const e=Date.parse(a.dataset.end);const tt=a.querySelector('.tt');
 if(now>e){a.closest('li')&&a.closest('li').remove()}else if(tt){const l=document.createElement('span');l.className='tleft';l.textContent='締切まであと'+Math.ceil((e-now)/864e5)+'日';tt.append(l)}}});
 const f=document.querySelector('.tfilter');if(f){f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;

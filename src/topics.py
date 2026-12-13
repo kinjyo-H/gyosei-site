@@ -160,14 +160,14 @@ def top_section(kotoba=""):
     return f'''<!--TOPICS-->
 <section class="band topics" id="topics" aria-labelledby="h-topics">
   <div class="wrap">
-    <div class="thead"><div><p class="tvk">TOPICS</p><h2 id="h-topics">トピックス</h2></div><a class="tall" href="/topics/">すべて見る →</a></div>
+    <div class="thead"><h2 id="h-topics">トピックス</h2><a class="tall" href="/topics/">一覧を見る</a></div>
     <p class="lead">法改正や受付期限、手続きの解説など、土地と事業の手続きに関わる新しい情報をお知らせします。</p>
     <div class="tgrid">
       <a class="tfeat" href="{href_of(f)}" data-date="{f["date"]}">
         <span class="tmeta"><time datetime="{f["date"]}">{jdate(f["date"])}</time>{chip(f["cat"])}</span>
         <span class="tft">{e(f["title"])}</span>
         <span class="tfl">{e(f["lead"])}</span>
-        <span class="tgo">読む →</span>
+        <span class="tgo">続きを読む</span>
       </a>
       <div class="tright">
       <ul class="tlist">
@@ -188,7 +188,7 @@ def topics_body():
         body = "".join(f"<p>{e(p)}</p>" for p in t["body"])
         links = []
         if t.get("href"):
-            links.append(f'<a class="btn p sm" href="{t["href"]}">{e(t["more"])} →</a>')
+            links.append(f'<a class="btn p sm" href="{t["href"]}">{e(t["more"])}</a>')
         srcs = "".join(f'<span class="src">出典：<a href="{s[1]}" target="_blank" rel="noopener">{e(s[0])}</a></span>'
                        for s in (t.get("src"), t.get("src2")) if s)
         arts.append(f'''    <article class="tart" id="{t["id"]}" data-cat="{t["cat"]}" data-date="{t["date"]}">
@@ -202,7 +202,6 @@ def topics_body():
 <section class="phero">
   <div class="wrap">
     <p class="crumb"><a href="/">トップ</a> ／ トピックス</p>
-    <p class="kicker">TOPICS</p>
     <h1>トピックス</h1>
     <p class="sub">法改正、受付期限、手続きの解説など、沖縄の土地と事業の手続きに関わる情報をまとめています。個別の案件にどう影響するかは、所在地と計画の内容をうかがってお答えします。</p>
   </div>
@@ -228,7 +227,6 @@ TOPICS_CSS = '''
 /* トピックス */
 .topics{background:var(--bg);border-bottom:1px solid var(--line)}
 .thead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.tvk{font-family:"Shippori Mincho B1",serif;font-weight:800;letter-spacing:.2em;color:var(--tile);margin:0 0 4px;font-size:15px}
 .tall{font-weight:700;text-decoration:none;color:var(--tile);white-space:nowrap}.tall:hover{text-decoration:underline}
 .tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);margin-top:28px;align-items:start}
 .tright{display:flex;flex-direction:column;gap:18px}
@@ -242,14 +240,14 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 .tfl{position:relative;z-index:1;color:#d3e3e4;font-size:15px}
 .tgo{position:relative;z-index:1;margin-top:auto;font-weight:700;color:#f6b6a3}
 .tmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;position:relative;z-index:1}
-.tmeta time,.tlist time{font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.04em}
+.tmeta time,.tlist time{font-variant-numeric:tabular-nums;font-size:14px}
 .tchip{display:inline-block;border-radius:999px;padding:1px 12px;font-size:13px;font-weight:700;line-height:1.8;white-space:nowrap}
-.c-seido{background:var(--tile);color:#fff}.c-kigen{background:#e0b32e;color:#1d1a0c}.c-kaisetsu{background:#2f8a7a;color:#fff}.c-oshirase{background:#6b7f82;color:#fff}
-.tnew{display:inline-block;background:#f5e400;color:#1d1a0c;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;letter-spacing:.06em;margin-left:2px}
+.c-seido{background:var(--tile);color:#fff}.c-kigen{background:#e0b32e;color:#1d1a0c}.c-kaisetsu{background:#287a6b;color:#fff}.c-oshirase{background:#5f7377;color:#fff}
+.tnew{display:inline-block;background:#f5e400;color:#1d1a0c;border-radius:4px;padding:0 7px;font-size:12px;font-weight:800;margin-left:2px}
 .tlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 .tlist a{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:baseline;gap:6px 14px;padding:16px 28px 16px 4px;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:background .15s}
-.tlist a::after{content:"→";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--tile);font-weight:700;transition:right .15s}
-.tlist a:hover{background:var(--sand)}.tlist a:hover::after{right:2px}
+.tlist a::after{content:"→";position:absolute;right:6px;top:50%;transform:translateY(-50%);color:var(--tile);font-weight:700;transition:transform .15s}
+.tlist a:hover{background:var(--sand)}.tlist a:hover::after{transform:translate(4px,-50%)}
 .tlist time{color:var(--mute)}.tlist .tmeta{gap:8px;flex-wrap:nowrap}.tlist .tnew{margin-left:0}
 .tt{font-weight:500}
 .tleft{display:inline-block;color:var(--tile);font-weight:700;font-size:13px;margin-left:6px;white-space:nowrap}
@@ -260,8 +258,7 @@ background:linear-gradient(135deg,#0d4a55 0%,#0a3a43 60%,#123f3a 100%);box-shado
 .tfilter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .tfilter button{min-height:40px;font-size:14px;padding:0 16px;border-radius:999px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
 .tfilter button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
-.tart{border:1px solid var(--line);border-left:5px solid var(--sea);border-radius:0 12px 12px 0;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
-.tart[data-cat=seido]{border-left-color:var(--tile)}.tart[data-cat=kigen]{border-left-color:#e0b32e}.tart[data-cat=kaisetsu]{border-left-color:#2f8a7a}.tart[data-cat=oshirase]{border-left-color:#6b7f82}
+.tart{border:1px solid var(--line);border-radius:12px;padding:24px 26px;margin-bottom:20px;scroll-margin-top:84px}
 .tart h2{font-size:clamp(21px,2.6vw,26px);margin:10px 0 10px}.tart h2 a{color:inherit;text-decoration:none}.tart h2 a:hover{text-decoration:underline}
 .tback{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 28px}.trel{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.trel li{border-bottom:1px solid var(--line)}.trel a{display:block;padding:12px 4px;text-decoration:none}.trel a:hover{background:var(--sand)}.trel time{color:var(--mute);font-size:14px;margin-right:10px}
 .tart p{margin:0 0 10px}.tart .tl{font-weight:500}
@@ -273,7 +270,7 @@ NEW_JS = '''<script>
 (()=>{const now=Date.now();document.querySelectorAll('[data-date]').forEach(a=>{
 const d=Date.parse(a.dataset.date+'T00:00:00+09:00');
 const m=a.querySelector('.tmeta')||a;const t=m.querySelector('time');
-if(now-d<14*864e5&&now>=d&&t){const s=document.createElement('span');s.className='tnew';s.textContent='NEW';t.after(s)}
+if(now-d<14*864e5&&now>=d&&t){const s=document.createElement('span');s.className='tnew';s.textContent='新着';t.after(s)}
 if(a.dataset.end){const e=Date.parse(a.dataset.end);const tt=a.querySelector('.tt');
 if(now>e){a.closest('li')&&a.closest('li').remove()}else if(tt){const l=document.createElement('span');l.className='tleft';l.textContent='締切まであと'+Math.ceil((e-now)/864e5)+'日';tt.append(l)}}});
 const f=document.querySelector('.tfilter');if(f){f.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
@@ -334,7 +331,7 @@ def short(txt, n=118):
 
 def article_main(t):
     body = "".join(f"<p>{e(p)}</p>" for p in t["body"])
-    links = f'<a class="btn p sm" href="{t["href"]}">{e(t["more"])} →</a>' if t.get("href") else ""
+    links = f'<a class="btn p sm" href="{t["href"]}">{e(t["more"])}</a>' if t.get("href") else ""
     srcs = "".join(f'<span class="src">出典：<a href="{s[1]}" target="_blank" rel="noopener">{e(s[0])}</a></span>'
                    for s in (t.get("src"), t.get("src2")) if s)
     rel = "".join(f'<li><a href="/topics/{r["id"]}/"><time datetime="{r["date"]}">{jdate(r["date"])}</time>{e(r["title"])}</a></li>'
@@ -343,7 +340,6 @@ def article_main(t):
 <section class="phero">
   <div class="wrap narrow">
     <p class="crumb"><a href="/">トップ</a> ／ <a href="/topics/">トピックス</a> ／ {e(short(t["title"], 24))}</p>
-    <p class="kicker">TOPICS</p>
     <h1>{e(t["title"])}</h1>
   </div>
 </section>
@@ -356,7 +352,7 @@ def article_main(t):
       {links}{srcs}
     </article>
     <p class="note">掲載日時点の情報です。制度や運用は変わることがあるため、手続きの前に最新の情報を確認します。</p>
-    <div class="tback"><a class="tall" href="/topics/">← トピックス一覧へ</a></div>
+    <div class="tback"><a class="tall" href="/topics/">トピックス一覧へ戻る</a></div>
     <h2>ほかのトピックス</h2>
     <ul class="trel">{rel}</ul>
   </div>

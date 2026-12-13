@@ -137,9 +137,9 @@ $('k-date').textContent=(now.getUTCMonth()+1)+'月'+now.getUTCDate()+'日';}})()
 CSS = '''/* 今日のことば */
 .kotoba{background:var(--sea2);color:#fff;border-radius:12px;padding:14px 18px 14px 58px;position:relative;overflow:hidden}
 .kotoba::before{content:"\\201C";position:absolute;left:12px;top:4px;font-family:"Shippori Mincho B1",serif;font-size:84px;line-height:1;color:rgba(242,164,143,.22);pointer-events:none}
-.kh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:12px;letter-spacing:.08em;color:#f2a48f;font-weight:700}
+.kh{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:13px;color:#f2a48f;font-weight:700}
 .kh span{border:1px solid rgba(242,164,143,.6);border-radius:999px;padding:0 10px}
-.kh time{color:#b9d0d1;font-weight:500;letter-spacing:.02em}
+.kh time{color:#b9d0d1;font-weight:500}
 .kotoba figure{margin:0}
 .kotoba blockquote{margin:0;font-family:"Shippori Mincho B1",serif;font-weight:800;font-size:16px;line-height:1.6;word-break:auto-phrase}
 .kotoba figcaption{margin-top:2px;font-size:12px}
