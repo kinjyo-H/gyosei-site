@@ -7,6 +7,12 @@ const KNOWN = new Set(["/", "/topics/", "/nouchi-tenyou/", "/noushin-jogai/", "/
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // www 付き（https://www.sanri-gyousei.com/…）で来たら、www なしの https へ 301 で転送する
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      url.protocol = "https:";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/_v") {
       if (request.method === "POST" && env.VIEWS) {
         try {
