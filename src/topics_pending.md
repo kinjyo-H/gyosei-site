@@ -6,4 +6,5 @@
 
 書式：- 見送った日 | タイトル | 出典URL | 見送った理由
 
-（現在なし）
+- 2026-12-23 | 沖縄県（八重山土木事務所）の案内：開発行為に当たる切土・盛土の目安（1,000㎡未満は平均50cm以上、1,000㎡以上は平均30cm以上） | https://www.pref.okinawa.jp/machizukuri/doboku/1013923/1022539/1013951/1013952.html | 出典ページの取得の許可の応答がなく開けなかった
+- 2026-12-23 | 沖縄県の道路位置指定技術基準：幅6m未満の行き止まり道路は延長35mまで、縦断勾配は12%以下 | https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/013/418/230401douroitisiteigijutukijun.pdf | 出典PDFの取得の許可の応答がなく開けなかった
