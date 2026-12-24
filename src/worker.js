@@ -2,7 +2,7 @@
 // 各ページの末尾のスクリプトが /_v にページのパスを送り、日付（日本時間）とパスごとの件数を D1（sanri-views）に記録する。
 // クッキー・IPアドレスなどの個人の情報は記録しない。ページ本体は今までどおり public/ の静的ファイルを返す。
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|embedly/i;
-const KNOWN = new Set(["/", "/topics/", "/nouchi-tenyou/", "/noushin-jogai/", "/saiene-shuchi/", "/404"]);
+const KNOWN = new Set(["/", "/topics/", "/nouchi-tenyou/", "/noushin-jogai/", "/saiene-shuchi/", "/kaihatsu-kyoka/", "/morido-kisei/", "/taiyoukou-meigi/", "/bochi-kyoka/", "/shukyo-hojin/", "/keieiryoku-kojo/", "/404"]);
 
 export default {
   async fetch(request, env) {
