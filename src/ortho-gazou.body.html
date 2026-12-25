@@ -5,7 +5,7 @@
     <h1><span class="nb">オルソ画像から</span><span class="nb">現況図へ</span></h1>
     <p class="kicker">ドローン測量・GoPro測量</p>
     <p class="sub">空から、または地上を歩いて撮った写真を、真上から見た1枚の画像（オルソ画像）に組み立てます。それを下敷きに現況図を描き起こし、開発許可や農地転用などの申請図面につなげます。</p>
-    <div class="btns"><a class="btn p" href="#sample">ドローンとGoProを見比べる</a><a class="btn g" href="/#contact">この土地について相談する</a></div>
+    <div class="btns"><a class="btn p" href="#sample">ドローンとGoProを見比べる</a><a class="btn g" href="#ugoku3d">3Dを動かす</a></div>
   </div>
 </section>
 
@@ -34,7 +34,6 @@
   <div class="wrap narrow">
     <h2>オルソ画像とは</h2>
     <p>ふつうの写真は、端に写ったものほど斜めに傾いて見えます。オルソ画像は、たくさんの写真を重ねて傾きや高低差によるずれを直し、どこも真上から見た形にそろえた画像です。位置のわかっている標識（標定点）に合わせると、画像の上で距離や面積が測れるようになり、図面の下絵として使えます。</p>
-    <figure class="fig"><img src="/ortho-gazou/genba-3d.jpg" width="1600" height="900" loading="lazy" alt="架空の敷地を斜め上から見た3D。倉庫、事務所、駐車場、擁壁、畑が見える"><figcaption>同じ写真から、土地の形を3Dでも作れます（架空の現場の見本）</figcaption></figure>
     <div class="sup">
       <article><h3>描き落としが減ります</h3><p>ますの位置、舗装の切れ目、塀の曲がりなど、現地で控えきれないものも画像に残ります。事務所に戻ってから確かめられます。</p></article>
       <article><h3>高さも一緒にわかります</h3><p>写真からは地面の高さも計算できます。等高線や標高、縦断図・横断図、土量の検討に使います。</p></article>
@@ -44,7 +43,23 @@
   </div>
 </section>
 
-<section class="band" id="zumen">
+<section class="band" id="ugoku3d">
+  <div class="wrap">
+    <h2>3Dで動かして見る</h2>
+    <p class="lead">重ねて撮った写真からは、真上から見た画像だけでなく、土地と建物の立体も作れます。擁壁の高さや敷地の傾きを、好きな向きから確かめられます。</p>
+    <div class="v3" data-v3>
+      <div class="v3-box"><img src="/ortho-gazou/genba-3d.jpg" width="1600" height="900" loading="lazy" alt="架空の敷地を斜め上から見た3D。倉庫、事務所、駐車場、擁壁、畑が見える"><button type="button" class="v3-go">3Dを動かす</button></div>
+      <div class="v3-ui" hidden>
+        <div class="v3-g" role="group" aria-label="見る向き"><button type="button" data-view="naname">斜めから</button><button type="button" data-view="ue">真上から</button><button type="button" data-view="aruku">歩く目線</button><button type="button" data-spin aria-pressed="false">自動で回す</button></div>
+        <div class="v3-g" role="group" aria-label="地面に貼る絵"><button type="button" data-map="0" aria-pressed="true">写真</button><button type="button" data-map="1" aria-pressed="false">現況図</button></div>
+      </div>
+      <p class="v3-how" hidden><span class="nb">回す：指1本・マウスの左ボタン</span>　<span class="nb">近づく：指2本で広げる・ホイール</span>　<span class="nb">ずらす：指2本・右ボタン</span></p>
+    </div>
+    <p class="note">架空の現場の見本です。最初に約3MBのデータを読み込みます。</p>
+  </div>
+</section>
+
+<section class="band sandbg" id="zumen">
   <div class="wrap">
     <h2>オルソ画像から、現況図へ</h2>
     <p class="lead">座標を持たせたオルソ画像をCADの下に敷き、現地で測った座標や寸法と合わせながら図面に起こします。つまみを動かすと、同じ場所の画像と図面が入れ替わります。</p>
@@ -63,7 +78,7 @@
   </div>
 </section>
 
-<section class="band sandbg">
+<section class="band">
   <div class="wrap narrow">
     <h2>撮影から図面まで</h2>
     <ol class="reqs">
@@ -76,7 +91,7 @@
   </div>
 </section>
 
-<section class="band">
+<section class="band sandbg">
   <div class="wrap narrow">
     <h2>オルソ画像だけでは決められないこと</h2>
     <ul class="checks">
