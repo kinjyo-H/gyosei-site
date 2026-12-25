@@ -8,3 +8,5 @@
 
 - 2026-12-24 | 沖縄県中部土木事務所「開発許可等の要否」：中部広域都市計画区域（非線引き）は3,000㎡以上で開発許可、土木事務所の取扱いは5,000㎡未満まで | https://www.pref.okinawa.jp/machizukuri/doboku/1013689/1023889/1013712/1013729/1013737.html | 出典ページの取得の許可の応答がなく開けなかった
 - 2026-12-24 | DIPS2.0、12月26日の計画停止と年末年始メンテナンス（12月28日18時ごろ〜1月4日10時ごろ）、マイナポータルによる本人確認の一時停止 | https://www.ossportal.dips.mlit.go.jp/portal/top/ | 出典ページの取得の許可の応答がなく開けなかった
+- 2026-12-25 | 豊見城市、優良田園住宅の建設計画の認定制度（建設区域0.5ヘクタール以上2ヘクタール未満・5戸以上） | https://www.city.tomigusuku.lg.jp/material/files/group/26/saishinntomigusukushiyuuryoudenenjyuutakunokennsetunituite.pdf | 出典ページの取得の許可の応答がなく開けなかった
+- 2026-12-25 | 豊見城市の景観計画区域では届出前に事前協議、届出から原則30日間は着手できない | https://www.city.tomigusuku.lg.jp/material/files/group/26/keikan-gaido-2-kaitei.pdf | 出典ページの取得の許可の応答がなく開けなかった
