@@ -13,3 +13,5 @@
 - 2026-12-27 | 農林水産省地域計画推進本部、目標地図の集約化目標と、農地の民事信託・生前一括贈与などの制度見直しの検討方向を公表 | https://www.maff.go.jp/j/keiei/koukai/chiiki_keikaku/attach/pdf/chiikikeikaku_honbu-9.pdf | 出典ページの取得の許可の応答がなく開けなかった
 - 2026-12-27 | 豊見城市の農地転用：許可申請は毎月10日締切、建物を建てる転用は開発許可と同時に進める | https://www.city.tomigusuku.lg.jp/material/files/group/41/5jyotodokedehituyosyorui.pdf | 出典ページの取得の許可の応答がなく開けなかった
 - 2026-12-27 | 沖縄県「開発行為に係る主な許認可等」（令和8年3月版）：開発に関わる許認可と窓口の一覧 | https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/023/458/kyoninkatou_r8.3.pdf | 出典ページの取得の許可の応答がなく開けなかった
+- 2026-12-28 | 宜野湾市の景観届出：事前協議でよくある指摘事項と、1,000平方メートル以上の開発行為では開発許可と同じ図面を添付 | https://www.city.ginowan.lg.jp/material/files/group/28/keikan_QandA.pdf | 出典ページの取得の許可の応答がなく開けなかった
+- 2026-12-28 | 農林水産省、令和7年の農用地区域内の農地面積を公表（393.81万ヘクタール、前年から1.58万ヘクタール減） | https://www.maff.go.jp/j/press/nousin/noukei/261225_1.html | 出典ページの取得の許可の応答がなく開けなかった
