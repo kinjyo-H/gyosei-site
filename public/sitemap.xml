@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sanri-gyousei.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://sanri-gyousei.com/noushin-jogai/</loc>
@@ -46,9 +46,17 @@
   </url>
   <url>
     <loc>https://sanri-gyousei.com/topics/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <!--TOPICS-->
+  <url>
+    <loc>https://sanri-gyousei.com/topics/okinawa-kaihatsu-tourokubo-r7/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://sanri-gyousei.com/topics/tomigusuku-yuuryou-denen-juutaku/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
   <url>
     <loc>https://sanri-gyousei.com/topics/tomigusuku-nouchi-tenyou-shimekiri/</loc>
     <lastmod>2026-12-29</lastmod>
