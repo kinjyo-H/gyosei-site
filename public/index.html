@@ -121,6 +121,11 @@ nav a.cta{background:var(--tile);opacity:1;font-weight:700}
 table{width:100%;border-collapse:collapse;font-size:16px}
 th,td{text-align:left;padding:16px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 th{width:8.5em;color:var(--mute);font-weight:500;white-space:nowrap}
+/* 代表者名の点（飾り。文字データは「金城 準」のまま） */
+.ten{position:relative}
+.ten::before{content:"";position:absolute;left:0;bottom:calc(50% + .56em);width:1em;height:.45em;background:currentColor;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ten7::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 45'%3E%3Ccircle cx='24' cy='10' r='8'/%3E%3Ccircle cx='50' cy='10' r='8'/%3E%3Ccircle cx='76' cy='10' r='8'/%3E%3Ccircle cx='11' cy='34' r='8'/%3E%3Ccircle cx='37' cy='34' r='8'/%3E%3Ccircle cx='63' cy='34' r='8'/%3E%3Ccircle cx='89' cy='34' r='8'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 45'%3E%3Ccircle cx='24' cy='10' r='8'/%3E%3Ccircle cx='50' cy='10' r='8'/%3E%3Ccircle cx='76' cy='10' r='8'/%3E%3Ccircle cx='11' cy='34' r='8'/%3E%3Ccircle cx='37' cy='34' r='8'/%3E%3Ccircle cx='63' cy='34' r='8'/%3E%3Ccircle cx='89' cy='34' r='8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ten2::before{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 45'%3E%3Ccircle cx='35' cy='34' r='8'/%3E%3Ccircle cx='65' cy='34' r='8'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 45'%3E%3Ccircle cx='35' cy='34' r='8'/%3E%3Ccircle cx='65' cy='34' r='8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .nowrap{white-space:nowrap}
 .creds{list-style:none;padding:0;margin:20px 0 0}
 .creds li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative}
@@ -572,7 +577,7 @@ $('k-date').textContent=(now.getUTCMonth()+1)+'月'+now.getUTCDate()+'日';})();
     </div>
     <table>
       <tr><th>事務所名</th><td>Sanri行政書士事務所</td></tr>
-      <tr><th>代表</th><td>金城 準（きんじょう ひとし）<br>代表行政書士・特定行政書士</td></tr>
+      <tr><th>代表</th><td><span class="ten ten7">金</span>城 <span class="ten ten2">準</span>（きんじょう ひとし）<br>代表行政書士・特定行政書士</td></tr>
       <tr><th>登録</th><td>沖縄県行政書士会 所属<br><span class="nowrap">行政書士登録番号 第18471744号</span></td></tr>
       <tr><th>所在地</th><td>〒901-0361<br>沖縄県糸満市字糸満1942-19 1階</td></tr>
       <tr><th>電話</th><td><a class="nowrap" href="tel:09018732786">090-1873-2786</a><br><span class="nowrap">平日 9:00〜18:00</span></td></tr>
