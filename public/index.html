@@ -95,6 +95,12 @@ nav a.cta{background:var(--tile);opacity:1;font-weight:700}
 .notice .nd{font-family:"Shippori Mincho B1",serif;font-size:24px;font-weight:800;color:#f6b6a3;margin:0 4px}
 @media(max-width:760px){.feat{grid-template-columns:1fr}}
 .tags li a{text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.tags li a::after,.taghint .fi{content:"";display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14a8 8 0 0 1-8 8'/%3E%3Cpath d='M18 11v-1a2 2 0 0 0-4 0'/%3E%3Cpath d='M14 10V9a2 2 0 0 0-4 0v1'/%3E%3Cpath d='M10 9.5V4a2 2 0 0 0-4 0v10'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14a8 8 0 0 1-8 8'/%3E%3Cpath d='M18 11v-1a2 2 0 0 0-4 0'/%3E%3Cpath d='M14 10V9a2 2 0 0 0-4 0v1'/%3E%3Cpath d='M10 9.5V4a2 2 0 0 0-4 0v10'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/svg%3E") center/contain no-repeat}
+.tags li a::after{margin-left:5px}
+.tags li:has(a){padding:0;box-shadow:inset 0 0 0 1px currentColor}.tags li:has(a):hover{filter:brightness(.92)}
+.tags{align-items:center}.tags li a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;color:inherit}
+@media(max-width:640px){.tags li a{min-height:44px;padding:0 14px}}
+.taghint{font-size:15px;margin:10px 0 0;color:var(--mute)}.taghint .fi{margin-right:4px;color:var(--tile)}
 .card.wide .tags li{background:rgba(255,255,255,.1);color:#fff}
 .card .no{font-family:"Shippori Mincho B1",serif;color:var(--tile);font-size:15px;font-weight:800}
 .card.wide .no{color:#f2a48f}
@@ -511,6 +517,7 @@ $('k-date').textContent=(now.getUTCMonth()+1)+'月'+now.getUTCDate()+'日';})();
   <div class="wrap">
     <h2 id="h-svc">取扱業務</h2>
     <p class="lead">土地の許認可を中心に、事業者・法人の手続きを幅広くお手伝いします。複数の法令が絡む案件も、窓口ごとの協議をまとめて進めます。</p>
+    <p class="taghint"><span class="fi" aria-hidden="true"></span>指マークの付いた項目は、クリックすると詳しい説明のページが開きます。</p>
     <div class="svc">
       <article class="card wide"><svg class="ill" viewBox="0 0 140 100" role="img" aria-label="区画と農地、宅地の線画"><path class="a" d="M10 20 L62 14 L66 58 L14 64 Z" pathLength="1"/><path class="a" d="M18 27 L61 22" pathLength="1"/><path class="a" d="M19 37 L62 32" pathLength="1"/><path class="a" d="M20 47 L63 42" pathLength="1"/><path class="a" d="M21 56 L64 51" pathLength="1"/><path class="a" d="M62 14 L118 22 L112 66 L66 58 Z" pathLength="1"/><path class="b" d="M80 52 L80 40 L90 32 L100 40 L100 52 Z" pathLength="1"/><path class="b" d="M87 52 v-6 h6 v6" pathLength="1"/><circle class="b" cx="10" cy="20" r="2.6" pathLength="1"/><circle class="b" cx="62" cy="14" r="2.6" pathLength="1"/><circle class="b" cx="118" cy="22" r="2.6" pathLength="1"/><circle class="b" cx="112" cy="66" r="2.6" pathLength="1"/><circle class="b" cx="66" cy="58" r="2.6" pathLength="1"/><circle class="b" cx="14" cy="64" r="2.6" pathLength="1"/></svg>
         <h3>土地開発・農地法務</h3>
@@ -524,7 +531,7 @@ $('k-date').textContent=(now.getUTCMonth()+1)+'月'+now.getUTCDate()+'日';})();
         <div class="split">
           <div>
             <p>ドローンの写真測量で現況の地形を3次元で捉え、RTK-GNSSで正確な座標を観測します。境界付近や構造物、高低差など精度が求められる箇所は、トータルステーション（TS）で細かく測ります。ドローンが飛ばせない場所や樹木の下、建物の際などは、GoProや360°カメラで地上から撮影して写真測量を行います。開発許可・農地転用・農振除外申請、その他、土地の法令上の制限に関する手続きに必要な現況図・計画図づくりを、手続きと同じ事務所で進められます。測量の成果は、平面図（現況平面図・土地利用計画図）、縦断図・横断図、造成計画図、排水計画図、求積図、位置図・案内図などの申請図面に仕上げ、Jw_cad・DXF形式のCADデータでもお渡しできます。</p>
-            <ul class="tags"><li>ドローン写真測量</li><li>GoPro測量</li><li>360°カメラ測量</li><li><a href="/ortho-gazou/">オルソ画像</a>・3次元点群</li><li>RTK-GNSS 座標観測</li><li>トータルステーション測量</li><li><a href="/ortho-gazou/#zumen">現況平面図</a></li><li>土地利用計画図</li><li>縦断図・横断図</li><li>造成計画図</li><li>排水計画図</li><li>求積図</li><li>位置図・案内図</li><li>土量計算</li><li>CADデータ（Jw_cad・DXF）</li></ul>
+            <ul class="tags"><li>ドローン写真測量</li><li>GoPro測量</li><li>360°カメラ測量</li><li><a href="/ortho-gazou/">オルソ画像・3次元点群</a></li><li>RTK-GNSS 座標観測</li><li>トータルステーション測量</li><li><a href="/ortho-gazou/#zumen">現況平面図</a></li><li>土地利用計画図</li><li>縦断図・横断図</li><li>造成計画図</li><li>排水計画図</li><li>求積図</li><li>位置図・案内図</li><li>土量計算</li><li>CADデータ（Jw_cad・DXF）</li></ul>
           </div>
           <ol>
             <li>ドローンで空撮、または GoPro・360°カメラで地上から撮影し、地形・構造物・植生の現況を記録</li>
